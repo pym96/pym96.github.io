@@ -33,16 +33,15 @@ export default function ProjectVisual({ id }: { id: string }) {
     {visual.video ? <video ref={video} controls playsInline preload="none" poster={`/media/${visual.image}`} aria-label={visual.alt} src={`/media/${visual.video}`}><a href={`/media/${visual.video}`}>Open video</a></video> : <a className="visual-image-link" href={visual.imageTarget || visual.source} target="_blank" rel="noreferrer"><img src={`/media/${visual.image}`} alt={visual.alt} width="1280" height="720" loading="lazy" decoding="async" /></a>}
     <figcaption>{visual.caption} <a href={visual.source} target="_blank" rel="noreferrer">Source ↗</a></figcaption>
   </figure>;
-  if (id === 'skills') return <figure className="project-visual engineering-map">
-    <div className="visual-label"><span>ENGINEERING / DESIGN PHILOSOPHY</span><span>[ / ]</span></div>
-    <div className="engineering-root"><span>ROOT</span><strong>Engineering judgment</strong><p>Good technical taste lives in the decisions.</p></div>
-    <ul className="engineering-branches">
-      <li><span>01 / FRAME</span><h3>Start with constraints.</h3><p>Make the problem, resources, and trade-offs explicit.</p><a href="https://github.com/pym96/skills/tree/main/systems-design-reasoning">systems-design-reasoning ↗</a></li>
-      <li><span>02 / DESIGN</span><h3>Make boundaries count.</h3><p>Choose abstractions by what they hide and what they enforce.</p><a href="https://github.com/pym96/skills/tree/main/systems-design-reasoning">systems-design-reasoning ↗</a></li>
-      <li><span>03 / VERIFY</span><h3>Let evidence decide.</h3><p>Test behavior, retain regressions, and verify before delivery.</p><a href="https://github.com/pym96/skills/tree/main/regression-guard">regression-guard ↗</a></li>
-    </ul>
-    <figcaption>These principles shape the library: systems design, behavioral testing, and evidence-gated delivery. <a href="https://github.com/pym96/skills">Browse the skills ↗</a></figcaption>
-  </figure>;
+  if (id === 'skills') return <section className="engineering-notes" aria-labelledby="engineering-heading">
+    <h3 id="engineering-heading">How I build</h3>
+    <p>I start with the problem and the limits: what needs to work, what can fail, and what it costs to run. When I split a system into modules, I want each boundary to make the code easier to understand and change.</p>
+    <p>I check the behavior with tests and keep regression cases when I fix bugs. This library collects those practices as reusable instructions for the agents I work with, alongside my research and writing tools.</p>
+    <nav className="engineering-reading" aria-label="Read about my engineering practices">
+      <a href="https://github.com/pym96/skills/tree/main/systems-design-reasoning" target="_blank" rel="noreferrer">Design reasoning ↗</a>
+      <a href="https://github.com/pym96/skills/tree/main/regression-guard" target="_blank" rel="noreferrer">Testing &amp; regressions ↗</a>
+    </nav>
+  </section>;
   const workflow = workflows[id];
   if (workflow) return <figure className="project-visual visual-schematic">
     <div className="visual-label"><span>{'WORKFLOW / SCHEMATIC'}</span><span>→</span></div>

@@ -13,7 +13,7 @@ Project previews use existing public project material. Local copies are resized 
 | matrix | Screenshot rendered from https://github.com/pym96/matrix (`index.html`, `matrix.js`, `IMG_0992.JPG`) |
 | horizon | Screenshot of this site's renderer, adapted from SiddDevZ/horizon (MIT; license retained) |
 
-The Pi Agent Platform diagram summarizes its documented workflow. The skills diagram presents engineering principles summarized from the library README, with links to the corresponding skills; it is not a recorded execution. BVI has a private-materials placeholder; it does not depict unpublished results.
+The Pi Agent Platform diagram summarizes its documented workflow. The skills section uses readable prose and links to design reasoning and regression practices; it does not use a generated diagram. BVI has a private-materials placeholder; it does not depict unpublished results.
 
 ## Mathematical visualization additions
 
