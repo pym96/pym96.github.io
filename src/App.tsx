@@ -144,7 +144,7 @@ export default function Home() {
     <Infall active={phase === 'entering'} />
     <header className="topbar"><button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button><nav className="profile-nav" aria-label="Profile"><button disabled={phase === 'entering'} onClick={() => about.current?.showModal()}>ABOUT ME</button><a href="https://github.com/pym96" target="_blank" rel="noreferrer">GITHUB ↗</a></nav><button className="motion" disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'}>{paused ? '▷ RESUME' : 'Ⅱ PAUSE'}</button></header>
     {phase !== 'collection' && <section className="portal-home" aria-label="Explore work categories" aria-busy={phase === 'entering'}>
-      <div className="center-caption"><span className="tiny">RYAN PAN / YIMING</span><h1>attention is all we need<span>.</span></h1><p className="profile-identity">Graduate student · Intern @ <strong>NVIDIA</strong></p><p className="profile-interests">LLMs, AI agents, and post-training.</p></div>
+      <div className="center-caption"><span className="tiny">RYAN PAN / YIMING</span><h1>Attention is all we need<span>.</span></h1><p className="profile-identity">Graduate student · Intern @ <strong>NVIDIA</strong></p><p className="profile-interests">LLMs, AI agents, and post-training.</p></div>
       {moveEnabled && phase === 'home' && <div className="drag-surface" aria-hidden="true"
         onPointerDown={event => {
           if (event.button !== 0 || !event.isPrimary) return;

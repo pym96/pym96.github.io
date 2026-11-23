@@ -38,3 +38,9 @@ The Pi Agent Platform diagram summarizes its documented workflow. The skills sec
 - `ascii-cube.mp4` / `.webp`: captured stdout from an actual eight-second run of `pym1900/cc_geometry/rotation_cube.cc`, compiled unchanged with `clang++ -std=c++11 -O2`. Complete output frames are rendered with Menlo on a dark background, using fixed bounds across the recording to center the cube. Original frame order and approximate recording duration are retained. This is executable output, not an independently recreated animation.
 - `ma-training.png`: the exact image supplied by the owner in this conversation, unmodified; visible original `void_ccc` attribution retained. The full-resolution file is linked from the preview. It is presented as reference material, not claimed as original artwork.
 - Rotation Matrices and Matrix entries are replaced by MA Training and ASCII Rotation Cube.
+
+## November 23 current-project refresh
+
+- `pan-agent-markdown.mp4` / `.webp`: https://github.com/pym96/Pan-agent/releases/download/v0.1.5/pan-agent-markdown-live.mp4, 28.9 seconds, remuxed for faststart; poster at 18 seconds. The v0.1.5 media release records runtime v0.1.4, not the current npm release. Original timing is preserved. See `docs/demo/tui-release56/MARKDOWN-LIVE.md` for the live Kimi Code recording scope.
+- Pan description follows the README's npm 0.1.10 release; 0.1.11 remains explicitly a source candidate.
+- Pi schematic and copy reflect the optional inference/vLLM path. Evidence source: `docs/evidence/pi-vllm-serve-20261111/README.md`; November 14 profiles have stage reviews while final exact-SHA acceptance remains pending. No performance or production-capacity claim is added.
