@@ -120,10 +120,10 @@
 
 /* Let the introduction occupy the broad area above the work entrances. */
 .center-caption{top:10.5%;left:11%;width:78%}
-.center-caption .tiny{font-size:clamp(11px,1vw,16px);letter-spacing:2.4px}
-.center-caption h1{font-size:clamp(28px,3.8vw,80px);line-height:1.15;letter-spacing:-1.2px;margin:18px 0 16px}
-.center-caption .profile-identity,.center-caption .profile-interests{font-size:clamp(14px,1.35vw,24px);line-height:1.45;max-width:none;margin:5px auto;letter-spacing:.2px}
+.center-caption .tiny{font-size:clamp(10px,.8vw,13px);letter-spacing:2.4px}
+.center-caption h1{font-size:clamp(26px,2.5vw,44px);line-height:1.15;letter-spacing:-.6px;margin:16px 0 14px}
+.center-caption .profile-identity,.center-caption .profile-interests{font-size:clamp(13px,1.05vw,18px);line-height:1.45;max-width:none;margin:5px auto;letter-spacing:.2px}
 .center-caption::before{inset:-24px -5% -20px;background:radial-gradient(ellipse,#f7f7f4f5 25%,#f7f7f4d9 55%,#f7f7f400 78%)}
-@media(max-width:900px){.center-caption{left:6%;width:88%}.center-caption h1{font-size:3.9vw}}
+@media(max-width:900px){.center-caption{left:6%;width:88%}.center-caption h1{font-size:clamp(23px,3.2vw,29px)}}
 @media(max-width:600px){.center-caption{top:10.5%;left:4%;width:92%}.center-caption .tiny{font-size:10px;letter-spacing:1.5px}.center-caption h1{font-size:clamp(17px,4.7vw,28px);letter-spacing:-.4px;line-height:1.2;margin:12px 0 10px}.center-caption .profile-identity,.center-caption .profile-interests{font-size:clamp(10px,2.8vw,14px);line-height:1.5;margin:3px auto}}
-@media(min-width:601px) and (max-height:820px){.center-caption{top:10%}.center-caption h1{font-size:clamp(28px,3.3vw,54px);margin:10px 0}.center-caption .profile-identity,.center-caption .profile-interests{font-size:14px;margin:3px auto}.center-caption .tiny{font-size:11px}}
+@media(min-width:601px) and (max-height:820px){.center-caption{top:10%}.center-caption h1{font-size:clamp(26px,2.5vw,40px);margin:10px 0}.center-caption .profile-identity,.center-caption .profile-interests{font-size:14px;margin:3px auto}.center-caption .tiny{font-size:11px}}
