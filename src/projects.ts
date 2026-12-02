@@ -182,17 +182,17 @@ export const projects = [
   {
     "category": "academic",
     "title": "BVI",
-    "kind": "ACADEMIC WORK",
-    "headline": "Research in a private repository.",
+    "kind": "AAAI 2027 · ACCEPTED",
+    "headline": "Beyond Vertex Interpolation: Mesh-Coupled Residual Appearance for Novel View Synthesis",
     "description": "",
-    "tags": "Research",
+    "tags": "Novel view synthesis · Mesh-based rendering",
     "id": "bvi",
     "linkLabel": null,
     "url": null,
     "secondaryLabel": null,
     "secondaryUrl": null,
     "note": "",
-    "status": "PRIVATE REPOSITORY"
+    "status": "CODE NOT PUBLIC YET"
   },
   {
     "category": "academic",

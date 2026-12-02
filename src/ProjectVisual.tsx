@@ -49,5 +49,5 @@ export default function ProjectVisual({ id }: { id: string }) {
     {id === 'pi-agent-platform' && <div className="skill-lenses">SSE stream → client · reconnect → cursor replay</div>}
     <figcaption>{workflow.caption} <a href={workflow.source} target="_blank" rel="noreferrer">Source ↗</a></figcaption>
   </figure>;
-  return <figure className="project-visual private-visual"><div className="visual-label"><span>RESEARCH / PRIVATE</span><span>[ — ]</span></div><div className="private-art" aria-hidden="true">{'┌────────────────┐\n│  BVI / PRIVATE │\n└────────────────┘'}</div><figcaption>Research visuals and repository are not public yet.</figcaption></figure>;
+  return <figure className="project-visual private-visual"><div className="visual-label"><span>AAAI 2027 / ACCEPTED</span><span>[ — ]</span></div><div className="private-art" aria-hidden="true">{'┌────────────────┐\n│   AAAI 2027    │\n└────────────────┘'}</div><figcaption>BVI · Accepted at AAAI 2027. Research visuals and code are not public yet.</figcaption></figure>;
 }
