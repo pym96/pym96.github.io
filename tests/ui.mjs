@@ -4,7 +4,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '
 const failures=[];
 try {
 async function checkLayout(page,label){
- const state=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth, small:[...document.querySelectorAll('.category p,.work-entry p,.collection-heading p')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<16).map(e=>e.className)}));
+ const state=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth, small:[...document.querySelectorAll('.category p,.work-entry p,.collection-heading p')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<(e.matches('.category p') && innerWidth<=600 ? 14 : 16)).map(e=>e.className)}));
  assert.equal(state.overflow,false,`${label} overflows`);assert.deepEqual(state.small,[],`${label} tiny copy`);
 }
 for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[1440,768],[1024,600],[768,1024],[700,900],[390,844],[320,568]])){
@@ -12,13 +12,14 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
  page.on('pageerror',e=>failures.push(`${width}: ${e.message}`));
  await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await page.waitForTimeout(400);
  await checkLayout(page,`${width} home`);
- const bounds=await page.locator('.scene-tools').boundingBox();assert.ok(bounds.x>=0 && bounds.x+bounds.width<=width,`${width}: toolbar clipped`);
+ assert.equal(await page.locator('.category').first().evaluate(e=>getComputedStyle(e).borderRadius),'0px','homepage keeps original unboxed entries');
+ const bounds=await page.locator('.size-control').boundingBox();assert.ok(bounds.x>=0 && bounds.x+bounds.width<=width,`${width}: toolbar clipped`);
  const cards=await page.locator('.category').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom};}));
  for(const c of cards) assert.ok(c.right<=bounds.x || bounds.x+bounds.width<=c.x || c.bottom<=bounds.y, `${width}: controls overlap card`);
  for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){const a=cards[i],b=cards[j];assert.ok(a.right<=b.x||b.right<=a.x||a.bottom<=b.y||b.bottom<=a.y,`${width}: categories overlap`);}
- await page.getByRole('button',{name:'About me',exact:true}).click();assert.equal(await page.locator('dialog').evaluate(e=>e.open),true);
+ await page.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await page.locator('dialog').evaluate(e=>e.open),true);
  await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').evaluate(e=>e.open),false);
- await page.locator('.category-2').click();assert.equal(await page.locator('.work-entry').count(),2);
+ await page.locator('.category-2').click();assert.ok(parseFloat(await page.locator('.work-entry').first().evaluate(e=>getComputedStyle(e).borderRadius))>=24,'collection keeps Apple panels');assert.equal(await page.locator('.work-entry').count(),2);
  for(const [name,count] of [['Previous Work',8],['Current Work',3],['Academic Work',2],['My Skills',1]]){
   await page.getByRole('radio',{name,exact:true}).click();assert.equal(await page.locator('.work-entry').count(),count);
   await checkLayout(page,`${width} ${name}`);
@@ -53,7 +54,7 @@ await page.close();console.log('PASS interactions');
 // CSS fallback still exposes operable controls when WebGL2 is unavailable.
 const fallback=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
 await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl2')return null;return original.call(this,type,...args)}});
-await fallback.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await fallback.getByRole('button',{name:'About me',exact:true}).click();assert.equal(await fallback.locator('dialog').evaluate(e=>e.open),true);await fallback.keyboard.press('Escape');await fallback.locator('.category-2').click();await fallback.getByRole('radio',{name:'Current Work',exact:true}).click();assert.equal(await fallback.locator('.work-entry').count(),3);await checkLayout(fallback,'WebGL fallback');
+await fallback.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await fallback.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await fallback.locator('dialog').evaluate(e=>e.open),true);await fallback.keyboard.press('Escape');await fallback.locator('.category-2').click();await fallback.getByRole('radio',{name:'Current Work',exact:true}).click();assert.equal(await fallback.locator('.work-entry').count(),3);await checkLayout(fallback,'WebGL fallback');
 await fallback.close();console.log('PASS no WebGL2 fallback');
 assert.deepEqual(failures,[]);
 } finally { await browser.close(); }

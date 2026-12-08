@@ -32,8 +32,9 @@ Background text: Friedrich Nietzsche, *Thus Spake Zarathustra*, Thomas Common tr
 
 ## Interface and verification
 
-The interface uses Apple-inspired system typography and quiet reading panels.
-Navigation and scene controls use [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs)
+The homepage keeps its original ASCII typography and open four-category layout.
+Collection pages use Apple-inspired system typography and quiet reading panels.
+Collection navigation and project actions use [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs)
 by Bilal Abdullah Gürşen (MIT). The required source files are vendored verbatim
 in `src/components/liquid-glass/`; customize through props and site CSS.
 The kit supplies a CSS fallback when WebGL2 is unavailable.

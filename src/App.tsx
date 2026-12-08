@@ -147,6 +147,9 @@ export default function Home() {
       <footer className="about-footer"><span>Away from the terminal: a meat lover.</span><a href="https://github.com/pym96" target="_blank" rel="noreferrer">Read my GitHub profile ↗</a></footer>
     </dialog>
     <Infall active={phase === 'entering'} />
+    {phase !== 'collection' ? <>
+    <header className="topbar"><button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button><nav className="profile-nav" aria-label="Profile"><button disabled={phase === 'entering'} onClick={() => about.current?.showModal()}>ABOUT ME</button><a href="https://github.com/pym96" target="_blank" rel="noreferrer">GITHUB ↗</a></nav><button className="motion" disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'}>{paused ? '▷ RESUME' : 'Ⅱ PAUSE'}</button></header>
+    </> : <>
     <header className="topbar">
       <button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button>
       <nav className="profile-nav" aria-label="Profile">
@@ -155,6 +158,7 @@ export default function Home() {
         <GlassButton className="icon-button motion" pull={false} disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'} aria-pressed={paused} icon={<Icon name={paused ? 'play' : 'pause'} />} />
       </nav>
     </header>
+    </>}
     {phase !== 'collection' && <section className="portal-home" aria-label="Explore work categories" aria-busy={phase === 'entering'}>
       <div className="center-caption"><span className="tiny">RYAN PAN / YIMING</span><h1>Attention is all we need<span>.</span></h1><p className="profile-identity">Graduate student · Intern @ <strong>NVIDIA</strong></p><p className="profile-interests">LLMs, AI agents, and post-training.</p></div>
       <div className="hole-zone" aria-hidden="true" />
@@ -179,20 +183,10 @@ export default function Home() {
         onLostPointerCapture={event => { drag.current = null; event.currentTarget.classList.remove('dragging'); }}
       />}
       <div className="category-orbits">{categories.map((category, index) => <button key={category.id} data-category={category.id} className={`category category-${index} ${selected?.id === category.id ? 'chosen' : ''}`} disabled={phase !== 'home'} onClick={() => enter(category)}>
-        <div className="category-content"><div className="category-meta"><span className="category-number">{category.number}</span><span className="category-arrow"><Icon name="arrow" /></span></div>
-        <h2 aria-label={category.title}><span aria-hidden="true">{category.title.split(' ').map((word, wi) => <span className="gravity-word" key={wi}>{[...word].map((letter, i) => <span className="gravity-letter" key={i}>{letter}</span>)}{' '}</span>)}</span></h2><p>{category.description}</p><span className="category-enter">Explore {projects.filter(project => project.category === category.id).length} {category.id === 'skills' ? 'library' : 'works'} <span aria-hidden="true">→</span></span></div>
+        <div className="category-content"><div className="category-meta"><span className="category-number">{category.number}</span><span className="category-arrow">↗</span></div>
+        <h2 aria-label={category.title}><span aria-hidden="true">{category.title.split(' ').map((word, wi) => <span className="gravity-word" key={wi}>{[...word].map((letter, i) => <span className="gravity-letter" key={i}>{letter}</span>)}{' '}</span>)}</span></h2><p>{category.description}</p><span className="category-enter">[ EXPLORE {projects.filter(project => project.category === category.id).length} {category.id === 'skills' ? 'LIBRARY' : 'WORKS'} ]</span></div>
       </button>)}</div>
-      <div className="scene-tools">
-        <div className="size-control" role="group" aria-label="Black hole controls">
-          <GlassButton pull={false} className={`move-toggle ${moveEnabled ? 'is-active' : ''}`} aria-label="Move black hole" aria-pressed={moveEnabled} disabled={!ready || phase !== 'home'} onClick={toggleMovement} icon={<Icon name="move" />} iconPosition="start">Move</GlassButton>
-          <GlassButton className="icon-button mobile-motion" pull={false} disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'} aria-pressed={paused} icon={<Icon name={paused ? 'play' : 'pause'} />} />
-          <span className="tool-divider" aria-hidden="true" />
-          <GlassButton pull={false} className="icon-button" aria-label="Shrink black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', 100)} icon={<Icon name="minus" />} />
-          <GlassButton pull={false} className="icon-button" aria-label="Reset black hole size" disabled={!ready || phase !== 'home'} onClick={() => scene('reset-size')} icon={<Icon name="reset" />} />
-          <GlassButton pull={false} className="icon-button" aria-label="Enlarge black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', -100)} icon={<Icon name="plus" />} />
-        </div>
-        <p className="scene-hint">{moveEnabled ? 'Drag the background to move the black hole.' : 'Scroll over the black hole to resize.'}</p>
-      </div>
+      <div className="size-control" aria-label="Black hole size"><button className="move-toggle" aria-label="Move black hole" aria-pressed={moveEnabled} disabled={!ready || phase !== 'home'} onClick={toggleMovement}>{moveEnabled ? 'MOVE ON · DRAG' : 'MOVE OFF'}</button><span>SCROLL TO RESIZE</span><button aria-label="Shrink black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', 100)}>−</button><button aria-label="Reset black hole size" disabled={!ready || phase !== 'home'} onClick={() => scene('reset-size')}>RESET</button><button aria-label="Enlarge black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', -100)}>+</button></div>
       <div className="center-reticle" aria-hidden="true">+<span>+</span></div>
       <p className="enter-status" role="status">{phase === 'entering' ? `ENTERING / ${selected?.title}` : ''}</p>
     </section>}
