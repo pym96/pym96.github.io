@@ -153,9 +153,9 @@ export default function Home() {
     <header className="topbar">
       <button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button>
       <nav className="profile-nav" aria-label="Profile">
-        <GlassButton pull={false} disabled={phase === 'entering'} onClick={() => about.current?.showModal()}>About me</GlassButton>
+        <GlassButton pull={false} onClick={() => about.current?.showModal()}>About me</GlassButton>
         <GlassButton asChild pull={false} icon={<Icon name="arrow" />}><a href="https://github.com/pym96" target="_blank" rel="noreferrer">GitHub</a></GlassButton>
-        <GlassButton className="icon-button motion" pull={false} disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'} aria-pressed={paused} icon={<Icon name={paused ? 'play' : 'pause'} />} />
+        <GlassButton className="icon-button motion" pull={false} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'} aria-pressed={paused} icon={<Icon name={paused ? 'play' : 'pause'} />} />
       </nav>
     </header>
     </>}
