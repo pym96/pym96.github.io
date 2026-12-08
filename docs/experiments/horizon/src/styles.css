@@ -144,3 +144,6 @@ body.rec .chrome { opacity: 0; pointer-events: none; }
   .panel, .panel.open, .toast, .seg .ind, .sw i { transition-property: opacity, visibility; }
   .ib:active, .quiet:active, .seg button:active { transform: none; opacity: .8; }
 }
+
+/* The portfolio supplies its own controls and attribution. */
+body.rec .top, body.rec .foot, body.rec .panel, body.rec .stats { display: none; }

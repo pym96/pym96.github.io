@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects } from './projects';
 import ProjectVisual from './ProjectVisual';
+import Icon from './Icon';
+import { GlassButton } from './components/liquid-glass/glass-button';
+import { GlassTabs } from './components/liquid-glass/glass-tabs';
 
 type Category = { id: string; number: string; title: string; en: string; description: string; glyph: string };
 const categories: Category[] = [
@@ -60,7 +63,7 @@ export default function Home() {
   const iframe = useRef<HTMLIFrameElement>(null);
   const about = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const trigger = useRef<HTMLButtonElement | null>(null);
+  const trigger = useRef<string | null>(null);
   function scene(action: string, delta = 0) { iframe.current?.contentWindow?.postMessage({ type: 'portfolio-scene', action, delta }, location.origin); }
   function toggleMovement() {
     const enabled = !moveEnabled;
@@ -70,12 +73,14 @@ export default function Home() {
   }
   function back() {
     if (timer.current) clearTimeout(timer.current);
-    lock.current = false; setPhase('home'); setSelected(null); scene(paused ? 'pause' : 'play');
-    requestAnimationFrame(() => trigger.current?.focus());
+    lock.current = false; setPhase('home'); setSelected(null); window.scrollTo({ top: 0 }); scene(paused ? 'pause' : 'play');
+    requestAnimationFrame(() => {
+      if (trigger.current) universe.current?.querySelector<HTMLButtonElement>(`[data-category="${trigger.current}"]`)?.focus({ preventScroll: true });
+    });
   }
-  function enter(category: Category, button: HTMLButtonElement) {
+  function enter(category: Category) {
     if (lock.current) return;
-    lock.current = true; trigger.current = button; setSelected(category);
+    lock.current = true; trigger.current = category.id; setSelected(category);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setPhase('collection'); return; }
     setPhase('entering'); if (!paused) scene('feed');
     timer.current = setTimeout(() => { setPhase('collection'); }, 1550);
@@ -113,13 +118,13 @@ export default function Home() {
     return () => { removeEventListener('message', onMessage); if (timer.current) clearTimeout(timer.current); };
   }, []);
   useEffect(() => {
-    if (phase === 'collection') heading.current?.focus();
+    if (phase === 'collection') { window.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }); }
     function key(e: KeyboardEvent) { if (e.key === 'Escape' && phase !== 'home' && !about.current?.open && !document.fullscreenElement) back(); }
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, [phase, paused]);
   useEffect(() => {
     function resizeHole(event: WheelEvent) {
-      if (phase !== 'home' || !ready || about.current?.open || event.ctrlKey || event.metaKey || event.deltaY === 0) return;
+      if (phase !== 'home' || !ready || about.current?.open || event.ctrlKey || event.metaKey || event.deltaY === 0 || !(event.target instanceof Element) || !event.target.closest('.hole-zone, .drag-surface')) return;
       event.preventDefault();
       const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
       scene('resize', Math.max(-120, Math.min(120, event.deltaY * units)));
@@ -130,7 +135,7 @@ export default function Home() {
   return <main ref={universe} className={`universe phase-${phase}`}>
     <div className="scene" aria-hidden="true"><iframe ref={iframe} src="/experiments/horizon/index.html?preset=portal" title="A living ASCII black hole" tabIndex={-1} /><div className="scene-vignette" /></div>
     <dialog ref={about} className="about-dialog" aria-labelledby="about-title" onClick={event => { if (event.target === event.currentTarget) { const box = event.currentTarget.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) about.current?.close(); } }}>
-      <div className="about-top"><span>README / PYM96</span><button onClick={() => about.current?.close()} aria-label="Close about me" autoFocus>ESC / CLOSE ×</button></div>
+      <div className="about-top"><span>About Ryan</span><GlassButton className="icon-button" onClick={() => about.current?.close()} aria-label="Close about me" autoFocus icon={<Icon name="close" />} /></div>
       <div className="about-identity"><pre aria-hidden="true">{'[ R P ]\n  /_>'}</pre><div><span className="tiny">HELLO, WORLD.</span><h2 id="about-title">I’m Ryan Pan<span>.</span></h2><p>Graduate student · Intern @ NVIDIA. Curious about how models behave.</p></div></div>
       <p className="about-intro">I build reliable agent systems and turn research ideas into reproducible engineering projects. My current interests are large language models, AI agents, and post-training.</p>
       <div className="about-sections">
@@ -142,9 +147,17 @@ export default function Home() {
       <footer className="about-footer"><span>Away from the terminal: a meat lover.</span><a href="https://github.com/pym96" target="_blank" rel="noreferrer">Read my GitHub profile ↗</a></footer>
     </dialog>
     <Infall active={phase === 'entering'} />
-    <header className="topbar"><button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button><nav className="profile-nav" aria-label="Profile"><button disabled={phase === 'entering'} onClick={() => about.current?.showModal()}>ABOUT ME</button><a href="https://github.com/pym96" target="_blank" rel="noreferrer">GITHUB ↗</a></nav><button className="motion" disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'}>{paused ? '▷ RESUME' : 'Ⅱ PAUSE'}</button></header>
+    <header className="topbar">
+      <button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button>
+      <nav className="profile-nav" aria-label="Profile">
+        <GlassButton pull={false} disabled={phase === 'entering'} onClick={() => about.current?.showModal()}>About me</GlassButton>
+        <GlassButton asChild pull={false} icon={<Icon name="arrow" />}><a href="https://github.com/pym96" target="_blank" rel="noreferrer">GitHub</a></GlassButton>
+        <GlassButton className="icon-button motion" pull={false} disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'} aria-pressed={paused} icon={<Icon name={paused ? 'play' : 'pause'} />} />
+      </nav>
+    </header>
     {phase !== 'collection' && <section className="portal-home" aria-label="Explore work categories" aria-busy={phase === 'entering'}>
       <div className="center-caption"><span className="tiny">RYAN PAN / YIMING</span><h1>Attention is all we need<span>.</span></h1><p className="profile-identity">Graduate student · Intern @ <strong>NVIDIA</strong></p><p className="profile-interests">LLMs, AI agents, and post-training.</p></div>
+      <div className="hole-zone" aria-hidden="true" />
       {moveEnabled && phase === 'home' && <div className="drag-surface" aria-hidden="true"
         onPointerDown={event => {
           if (event.button !== 0 || !event.isPrimary) return;
@@ -165,23 +178,33 @@ export default function Home() {
         onPointerCancel={event => { drag.current = null; event.currentTarget.classList.remove('dragging'); }}
         onLostPointerCapture={event => { drag.current = null; event.currentTarget.classList.remove('dragging'); }}
       />}
-      <div className="category-orbits">{categories.map((category, index) => <button key={category.id} className={`category category-${index} ${selected?.id === category.id ? 'chosen' : ''}`} disabled={phase !== 'home'} onClick={e => enter(category, e.currentTarget)}>
-        <div className="category-content"><div className="category-meta"><span className="category-number">{category.number}</span><span className="category-arrow">↗</span></div>
-        <h2 aria-label={category.title}><span aria-hidden="true">{category.title.split(' ').map((word, wi) => <span className="gravity-word" key={wi}>{[...word].map((letter, i) => <span className="gravity-letter" key={i}>{letter}</span>)}{' '}</span>)}</span></h2><p>{category.description}</p><span className="category-enter">[ EXPLORE {projects.filter(project => project.category === category.id).length} {category.id === 'skills' ? 'LIBRARY' : 'WORKS'} ]</span></div>
+      <div className="category-orbits">{categories.map((category, index) => <button key={category.id} data-category={category.id} className={`category category-${index} ${selected?.id === category.id ? 'chosen' : ''}`} disabled={phase !== 'home'} onClick={() => enter(category)}>
+        <div className="category-content"><div className="category-meta"><span className="category-number">{category.number}</span><span className="category-arrow"><Icon name="arrow" /></span></div>
+        <h2 aria-label={category.title}><span aria-hidden="true">{category.title.split(' ').map((word, wi) => <span className="gravity-word" key={wi}>{[...word].map((letter, i) => <span className="gravity-letter" key={i}>{letter}</span>)}{' '}</span>)}</span></h2><p>{category.description}</p><span className="category-enter">Explore {projects.filter(project => project.category === category.id).length} {category.id === 'skills' ? 'library' : 'works'} <span aria-hidden="true">→</span></span></div>
       </button>)}</div>
-      <div className="size-control" aria-label="Black hole size"><button className="move-toggle" aria-label="Move black hole" aria-pressed={moveEnabled} disabled={!ready || phase !== 'home'} onClick={toggleMovement}>{moveEnabled ? 'MOVE ON · DRAG' : 'MOVE OFF'}</button><span>SCROLL TO RESIZE</span><button aria-label="Shrink black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', 100)}>−</button><button aria-label="Reset black hole size" disabled={!ready || phase !== 'home'} onClick={() => scene('reset-size')}>RESET</button><button aria-label="Enlarge black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', -100)}>+</button></div>
+      <div className="scene-tools">
+        <div className="size-control" role="group" aria-label="Black hole controls">
+          <GlassButton pull={false} className={`move-toggle ${moveEnabled ? 'is-active' : ''}`} aria-label="Move black hole" aria-pressed={moveEnabled} disabled={!ready || phase !== 'home'} onClick={toggleMovement} icon={<Icon name="move" />} iconPosition="start">Move</GlassButton>
+          <GlassButton className="icon-button mobile-motion" pull={false} disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'} aria-pressed={paused} icon={<Icon name={paused ? 'play' : 'pause'} />} />
+          <span className="tool-divider" aria-hidden="true" />
+          <GlassButton pull={false} className="icon-button" aria-label="Shrink black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', 100)} icon={<Icon name="minus" />} />
+          <GlassButton pull={false} className="icon-button" aria-label="Reset black hole size" disabled={!ready || phase !== 'home'} onClick={() => scene('reset-size')} icon={<Icon name="reset" />} />
+          <GlassButton pull={false} className="icon-button" aria-label="Enlarge black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', -100)} icon={<Icon name="plus" />} />
+        </div>
+        <p className="scene-hint">{moveEnabled ? 'Drag the background to move the black hole.' : 'Scroll over the black hole to resize.'}</p>
+      </div>
       <div className="center-reticle" aria-hidden="true">+<span>+</span></div>
       <p className="enter-status" role="status">{phase === 'entering' ? `ENTERING / ${selected?.title}` : ''}</p>
     </section>}
     {phase === 'collection' && selected && <section className="collection" aria-label={`${selected.title} collection`}>
-      <button className="back" onClick={back}>← Back to the center <span>ESC</span></button>
+      <GlassButton className="back" pull={false} onClick={back} icon={<Icon name="back" />} iconPosition="start">Back to the center</GlassButton>
       <div className="collection-heading"><span className="tiny">WORK / {selected.number}</span><h1 ref={heading} tabIndex={-1}>{selected.title}<span>.</span></h1><p>{selected.description}</p></div>
-      <nav className="collection-nav" aria-label="Switch category">{categories.map(c => <button key={c.id} aria-current={selected.id === c.id ? 'page' : undefined} onClick={() => setSelected(c)}>{c.number} / {c.title}</button>)}</nav>
+      <nav className="collection-nav" aria-label="Switch category"><GlassTabs size="lg" aria-label="Work category" value={selected.id} onValueChange={id => { const next = categories.find(c => c.id === id); if (next) { setSelected(next); window.scrollTo({ top: 0 }); } }} options={categories.map((c, index) => ({ value: c.id, label: ['Previous', 'Current', 'Academic', 'Skills'][index], 'aria-label': c.title }))} /></nav>
       {selected.id === 'previous' && <nav className="work-channels" aria-label="More creative work"><span>ELSEWHERE /</span><a href="https://github.com/pym1900" target="_blank" rel="noreferrer">pym1900 ↗</a><a href="https://space.bilibili.com/496878537" target="_blank" rel="noreferrer">Bilibili ↗</a><a href="https://www.xiaohongshu.com/user/profile/65e5b215000000000500ac51" target="_blank" rel="noreferrer">Xiaohongshu ↗</a></nav>}
       <div className="project-list">{projects.filter(project => project.category === selected.id).map((project, index) => <article className={`work-entry ${project.category === 'skills' ? 'skills-entry' : ''}`} key={project.id}>
         <div className="work-index">{String(index + 1).padStart(2, '0')}</div>
         <div className="work-body">{project.category !== 'skills' && <span className="work-kind">{project.kind}</span>}<h2>{project.title}</h2><ProjectVisual id={project.id} />{(project.category === 'academic' || !project.description) && <p className="project-summary">{project.headline}</p>}{project.description && project.category !== 'skills' && <p>{project.description}</p>}{project.category !== 'skills' && <div className="tags">{project.tags}</div>}{project.note && <details className="project-notes"><summary>Notes & attribution</summary><p className="credit">{project.note}</p></details>}</div>
-        <div className="project-links">{project.url ? <a href={project.url} target="_blank" rel="noreferrer">{project.linkLabel} ↗</a> : <span className="project-status">{project.status}</span>}{project.secondaryUrl && <a href={project.secondaryUrl} target="_blank" rel="noreferrer">{project.secondaryLabel} ↗</a>}</div>
+        <div className="project-links">{project.url ? <GlassButton asChild pull={false} material="tinted" className="project-primary" icon={<Icon name="arrow" />}><a href={project.url} target="_blank" rel="noreferrer">{project.linkLabel}</a></GlassButton> : <span className="project-status">{project.status}</span>}{project.secondaryUrl && <a href={project.secondaryUrl} target="_blank" rel="noreferrer">{project.secondaryLabel} ↗</a>}</div>
       </article>)}</div>
       <footer className="collection-footer"><a href="https://github.com/pym96?tab=repositories" target="_blank" rel="noreferrer">MORE ON GITHUB ↗</a><button onClick={back}>Back to the center ↗</button></footer>
     </section>}

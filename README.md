@@ -29,3 +29,30 @@ Run `npm run build`, commit the updated source and `docs/`, then push to `main`.
 Black-hole renderer adapted from [SiddDevZ/horizon](https://github.com/SiddDevZ/horizon), MIT; original license retained in `public/experiments/horizon/LICENSE`. Portfolio adaptations add central drift, gravity-responsive labels, and collection transitions.
 
 Background text: Friedrich Nietzsche, *Thus Spake Zarathustra*, Thomas Common translation, Prologue §1, [Project Gutenberg](https://www.gutenberg.org/ebooks/1998).
+
+## Interface and verification
+
+The interface uses Apple-inspired system typography and quiet reading panels.
+Navigation and scene controls use [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs)
+by Bilal Abdullah Gürşen (MIT). The required source files are vendored verbatim
+in `src/components/liquid-glass/`; customize through props and site CSS.
+The kit supplies a CSS fallback when WebGL2 is unavailable.
+
+Wheel resizing is scoped to the black-hole area so the rest of the page scrolls
+normally. Move enables background dragging; keyboard-accessible buttons handle
+size and motion. Reduced-motion preferences disable transitions and gravity text
+movement. Project videos play only on request and pause when offscreen.
+
+To check the production build:
+
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4175
+# In a second terminal:
+npm run test:ui
+```
+
+The UI checks use installed Google Chrome on macOS. Set `CHROME_PATH` for another
+Chrome/Chromium executable and `BASE_URL` for a different preview address. They
+cover seven viewport sizes, all collections, keyboard navigation and focus
+restoration, scene controls, video playback, and the WebGL2 fallback.
