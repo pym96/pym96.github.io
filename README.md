@@ -34,10 +34,9 @@ Background text: Friedrich Nietzsche, *Thus Spake Zarathustra*, Thomas Common tr
 
 The homepage keeps its original ASCII typography and open four-category layout.
 Collection pages use Apple-inspired system typography and quiet reading panels.
-Collection navigation and project actions use [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs)
-by Bilal Abdullah Gürşen (MIT). The required source files are vendored verbatim
-in `src/components/liquid-glass/`; customize through props and site CSS.
-The kit supplies a CSS fallback when WebGL2 is unavailable.
+Navigation and actions use plain text controls. The earlier Liquid Glass UI
+components remain archived in `src/components/liquid-glass/` with their MIT
+license, but are not imported by the current interface.
 
 Wheel resizing is scoped to the black-hole area so the rest of the page scrolls
 normally. Move enables background dragging; keyboard-accessible buttons handle

@@ -3,9 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects } from './projects';
 import ProjectVisual from './ProjectVisual';
-import Icon from './Icon';
-import { GlassButton } from './components/liquid-glass/glass-button';
-import { GlassTabs } from './components/liquid-glass/glass-tabs';
 
 type Category = { id: string; number: string; title: string; en: string; description: string; glyph: string };
 const categories: Category[] = [
@@ -135,7 +132,7 @@ export default function Home() {
   return <main ref={universe} className={`universe phase-${phase}`}>
     <div className="scene" aria-hidden="true"><iframe ref={iframe} src="/experiments/horizon/index.html?preset=portal" title="A living ASCII black hole" tabIndex={-1} /><div className="scene-vignette" /></div>
     <dialog ref={about} className="about-dialog" aria-labelledby="about-title" onClick={event => { if (event.target === event.currentTarget) { const box = event.currentTarget.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) about.current?.close(); } }}>
-      <div className="about-top"><span>About Ryan</span><GlassButton className="icon-button" onClick={() => about.current?.close()} aria-label="Close about me" autoFocus icon={<Icon name="close" />} /></div>
+      <div className="about-top"><span>About Ryan</span><button className="about-close" onClick={() => about.current?.close()} aria-label="Close about me" autoFocus>Close ×</button></div>
       <div className="about-identity"><pre aria-hidden="true">{'[ R P ]\n  /_>'}</pre><div><span className="tiny">HELLO, WORLD.</span><h2 id="about-title">I’m Ryan Pan<span>.</span></h2><p>Graduate student · Intern @ NVIDIA. Curious about how models behave.</p></div></div>
       <p className="about-intro">I build reliable agent systems and turn research ideas into reproducible engineering projects. My current interests are large language models, AI agents, and post-training.</p>
       <div className="about-sections">
@@ -147,18 +144,7 @@ export default function Home() {
       <footer className="about-footer"><span>Away from the terminal: a meat lover.</span><a href="https://github.com/pym96" target="_blank" rel="noreferrer">Read my GitHub profile ↗</a></footer>
     </dialog>
     <Infall active={phase === 'entering'} />
-    {phase !== 'collection' ? <>
     <header className="topbar"><button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button><nav className="profile-nav" aria-label="Profile"><button disabled={phase === 'entering'} onClick={() => about.current?.showModal()}>ABOUT ME</button><a href="https://github.com/pym96" target="_blank" rel="noreferrer">GITHUB ↗</a></nav><button className="motion" disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'}>{paused ? '▷ RESUME' : 'Ⅱ PAUSE'}</button></header>
-    </> : <>
-    <header className="topbar">
-      <button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button>
-      <nav className="profile-nav" aria-label="Profile">
-        <GlassButton pull={false} onClick={() => about.current?.showModal()}>About me</GlassButton>
-        <GlassButton asChild pull={false} icon={<Icon name="arrow" />}><a href="https://github.com/pym96" target="_blank" rel="noreferrer">GitHub</a></GlassButton>
-        <GlassButton className="icon-button motion" pull={false} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'} aria-pressed={paused} icon={<Icon name={paused ? 'play' : 'pause'} />} />
-      </nav>
-    </header>
-    </>}
     {phase !== 'collection' && <section className="portal-home" aria-label="Explore work categories" aria-busy={phase === 'entering'}>
       <div className="center-caption"><span className="tiny">RYAN PAN / YIMING</span><h1>Attention is all we need<span>.</span></h1><p className="profile-identity">Graduate student · Intern @ <strong>NVIDIA</strong></p><p className="profile-interests">LLMs, AI agents, and post-training.</p></div>
       <div className="hole-zone" aria-hidden="true" />
@@ -191,14 +177,14 @@ export default function Home() {
       <p className="enter-status" role="status">{phase === 'entering' ? `ENTERING / ${selected?.title}` : ''}</p>
     </section>}
     {phase === 'collection' && selected && <section className="collection" aria-label={`${selected.title} collection`}>
-      <GlassButton className="back" pull={false} onClick={back} icon={<Icon name="back" />} iconPosition="start">Back to the center</GlassButton>
+      <button className="back" onClick={back}>← Back to the center <span>ESC</span></button>
       <div className="collection-heading"><span className="tiny">WORK / {selected.number}</span><h1 ref={heading} tabIndex={-1}>{selected.title}<span>.</span></h1><p>{selected.description}</p></div>
-      <nav className="collection-nav" aria-label="Switch category"><GlassTabs size="lg" aria-label="Work category" value={selected.id} onValueChange={id => { const next = categories.find(c => c.id === id); if (next) { setSelected(next); window.scrollTo({ top: 0 }); } }} options={categories.map((c, index) => ({ value: c.id, label: ['Previous', 'Current', 'Academic', 'Skills'][index], 'aria-label': c.title }))} /></nav>
+      <nav className="collection-nav" aria-label="Switch category">{categories.map(c => <button key={c.id} aria-label={c.title} aria-current={selected.id === c.id ? 'page' : undefined} onClick={() => { setSelected(c); window.scrollTo({ top: 0 }); }}>{c.number} / {c.title}</button>)}</nav>
       {selected.id === 'previous' && <nav className="work-channels" aria-label="More creative work"><span>ELSEWHERE /</span><a href="https://github.com/pym1900" target="_blank" rel="noreferrer">pym1900 ↗</a><a href="https://space.bilibili.com/496878537" target="_blank" rel="noreferrer">Bilibili ↗</a><a href="https://www.xiaohongshu.com/user/profile/65e5b215000000000500ac51" target="_blank" rel="noreferrer">Xiaohongshu ↗</a></nav>}
       <div className="project-list">{projects.filter(project => project.category === selected.id).map((project, index) => <article className={`work-entry ${project.category === 'skills' ? 'skills-entry' : ''}`} key={project.id}>
         <div className="work-index">{String(index + 1).padStart(2, '0')}</div>
         <div className="work-body">{project.category !== 'skills' && <span className="work-kind">{project.kind}</span>}<h2>{project.title}</h2><ProjectVisual id={project.id} />{(project.category === 'academic' || !project.description) && <p className="project-summary">{project.headline}</p>}{project.description && project.category !== 'skills' && <p>{project.description}</p>}{project.category !== 'skills' && <div className="tags">{project.tags}</div>}{project.note && <details className="project-notes"><summary>Notes & attribution</summary><p className="credit">{project.note}</p></details>}</div>
-        <div className="project-links">{project.url ? <GlassButton asChild pull={false} material="tinted" className="project-primary" icon={<Icon name="arrow" />}><a href={project.url} target="_blank" rel="noreferrer">{project.linkLabel}</a></GlassButton> : <span className="project-status">{project.status}</span>}{project.secondaryUrl && <a href={project.secondaryUrl} target="_blank" rel="noreferrer">{project.secondaryLabel} ↗</a>}</div>
+        <div className="project-links">{project.url ? <a href={project.url} target="_blank" rel="noreferrer">{project.linkLabel} ↗</a> : <span className="project-status">{project.status}</span>}{project.secondaryUrl && <a href={project.secondaryUrl} target="_blank" rel="noreferrer">{project.secondaryLabel} ↗</a>}</div>
       </article>)}</div>
       <footer className="collection-footer"><a href="https://github.com/pym96?tab=repositories" target="_blank" rel="noreferrer">MORE ON GITHUB ↗</a><button onClick={back}>Back to the center ↗</button></footer>
     </section>}
