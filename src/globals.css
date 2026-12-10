@@ -4,6 +4,9 @@
 :root {
   color-scheme: light;
   --paper: #f7f7f4;
+  --surface-inset: #efefe9;
+  --surface-border: #deded4;
+  --surface-muted: #e8e9e1;
   --ink: #1d1d1f;
   --muted: #62646b;
   --line: #1d1d1f14;
@@ -94,7 +97,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .work-channels { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; font-size: 14px; margin: -8px 0 28px; color: #0066cc; }
 .work-channels>span { font: 11px var(--mono); color: var(--muted); }
 .project-list { display: grid; gap: 28px; }
-.work-entry { position: relative; padding: 36px; border: 1px solid #ffffffd9; border-radius: 32px; background: #fffffff0; box-shadow: 0 4px 28px #252d3c07; }
+.work-entry { position: relative; padding: 36px; border: 1px solid var(--surface-border); border-radius: 32px; background: var(--paper); box-shadow: 0 4px 24px #45473806; }
 .work-index { position: absolute; right: 36px; top: 38px; font: 12px var(--mono); color: #737780; }
 .work-kind { display: block; padding-right: 36px; font: 600 15px/1.6 var(--sans); letter-spacing: .5px; color: #62646b; margin-bottom: 9px; }
 .work-entry h2 { font: 600 32px/1.2 var(--sans); letter-spacing: -.9px; margin: 0 0 22px; overflow-wrap: anywhere; }
@@ -104,12 +107,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .project-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; margin-top: 24px; }
 .project-primary { background-color: #0071e3; color: #fff; }
 .project-links>a:not([data-glass-host]) { color: #0066cc; font-size: 15px; line-height: 1.5; padding: 10px 0; }
-.project-status { font-size: 14px; line-height: 1.5; color: #62646b; background: #f2f3f5; padding: 10px 16px; border-radius: 100px; }
+.project-status { font-size: 14px; line-height: 1.5; color: #62646b; background: var(--surface-muted); padding: 10px 16px; border-radius: 100px; }
 .project-notes { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
 .project-notes summary { cursor: pointer; font-size: 16px; color: #62646b; }
 .work-entry p.credit { font-size: 16px; line-height: 1.7; margin: 12px 0 0; }
 .collection-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; font-size: 14px; color: #0066cc; padding: 32px 4px 0; }
-.project-visual { margin: 0 0 26px; background: #f5f5f7; border: 1px solid #1d1d1f0a; border-radius: 20px; overflow: hidden; }
+.project-visual { margin: 0 0 26px; background: var(--surface-inset); border: 1px solid var(--surface-border); border-radius: 20px; overflow: hidden; }
 .visual-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 14px 18px; font: 500 13px/1.5 var(--mono); letter-spacing: .2px; color: #64666d; }
 .project-visual video, .project-visual img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: contain; background: #17191c; }
 .visual-image-link { display: block; }
@@ -117,12 +120,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .project-visual figcaption { padding: 18px 20px; font: 16px/1.6 var(--sans); color: #62646b; }
 .project-visual figcaption a { color: #0066cc; white-space: nowrap; }
 .workflow-steps { list-style: none; padding: 28px 24px; margin: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
-.workflow-steps li { position: relative; background: white; border: 1px solid #1d1d1f0a; border-radius: 16px; padding: 22px 18px; }
+.workflow-steps li { position: relative; background: var(--paper); border: 1px solid var(--surface-border); border-radius: 16px; padding: 22px 18px; }
 .workflow-steps li+li::before { content: '→'; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: #86868b; }
 .workflow-steps span { display: block; font: 11px/1.6 var(--mono); color: #62646b; }
 .workflow-steps strong { display: block; font: 500 17px/1.4 var(--sans); color: #1d1d1f; margin-top: 14px; overflow-wrap: anywhere; }
 .skill-lenses { font: 13px/1.8 var(--mono); text-align: center; padding: 0 18px 18px; color: #62646b; }
-.private-art { white-space: pre; text-align: center; padding: 40px 12px; font: 20px/1.5 var(--mono); color: #62646b; background: radial-gradient(ellipse at center,#e8eef8,transparent 70%); }
+.private-art { white-space: pre; text-align: center; padding: 40px 12px; font: 20px/1.5 var(--mono); color: #62646b; background: radial-gradient(ellipse at center,var(--surface-muted),transparent 70%); }
 .skills-entry .work-index { display: none; }
 .skills-entry .work-body { max-width: 70ch; }
 .engineering-notes { border-top: 1px solid var(--line); padding-top: 24px; }
