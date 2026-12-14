@@ -44,3 +44,11 @@ The Pi Agent Platform diagram summarizes its documented workflow. The skills sec
 - `pan-agent-markdown.mp4` / `.webp`: https://github.com/pym96/Pan-agent/releases/download/v0.1.5/pan-agent-markdown-live.mp4, 28.9 seconds, remuxed for faststart; poster at 18 seconds. The v0.1.5 media release records runtime v0.1.4, not the current npm release. Original timing is preserved. See `docs/demo/tui-release56/MARKDOWN-LIVE.md` for the live Kimi Code recording scope.
 - Pan description follows the README's npm 0.1.10 release; 0.1.11 remains explicitly a source candidate.
 - Pi schematic and copy reflect the optional inference/vLLM path. Evidence source: `docs/evidence/pi-vllm-serve-20261111/README.md`; November 14 profiles have stage reviews while final exact-SHA acceptance remains pending. No performance or production-capacity claim is added.
+
+## December 14 public-release refresh
+
+- `bvi-comparison.jpg`: unmodified Figure 4 from https://github.com/pym96/BVI/blob/8de85338759faf443354773026b6d884be7ef3fe/docs/bvi-comparison.jpg. Public paper results, not a new local rendering. Replaces the private-code placeholder; full-resolution image is linked.
+- BVI README now links the paper, public code, per-scene scores and training instructions.
+- Pan Agent npm registry reports 0.1.11; the older recording and its version attribution remain unchanged.
+- MSR-3D README reports code v1.2.0 with data v1.1.0. Pi integration evidence still marks final exact-SHA acceptance pending.
+- Skills descriptions follow the current public library, including optimization-review and executable-contracts. About interests follow the GitHub profile README.

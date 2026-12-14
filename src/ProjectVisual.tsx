@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 type Visual = { image: string; video?: string; imageTarget?: string; caption: string; source: string; kind: string; alt: string };
 const visuals: Record<string, Visual> = {
+  'bvi': { image: 'bvi-comparison.jpg', imageTarget: '/media/bvi-comparison.jpg', caption: 'Held-out views and detail crops from the paper: ground truth, MiLo, MeshSplatting, and BVI. Open the image for the full-resolution comparison.', source: 'https://github.com/pym96/BVI#check-the-paper-numbers-first', kind: 'AAAI 2027 / PAPER RESULTS', alt: 'BVI paper comparison showing novel-view renderings and magnified details across four columns' },
   'MA_Sentry': { image: 'ma-sentry-mapping.webp', video: 'ma-sentry-mapping.mp4', caption: 'Mapping in RViz: the short recording linked in the MA Sentry README.', source: 'https://github.com/pym96/MA_Sentry/tree/final', kind: 'MAPPING / REPOSITORY RECORDING', alt: 'MA Sentry mapping point cloud displayed in RViz' },
   'cc_geometry': { image: 'ascii-cube.webp', video: 'ascii-cube.mp4', caption: 'Actual output from rotation_cube.cc, compiled and run locally. Terminal characters are centered and typeset for this preview.', source: 'https://github.com/pym1900/cc_geometry/blob/main/rotation_cube.cc', kind: 'C++ / EXECUTABLE OUTPUT', alt: 'An ASCII cube rotating in three dimensions, with different characters on each face' },
   'MA_training': { image: 'ma-training.png', imageTarget: '/media/ma-training.png', caption: 'C++ style reference for team learning; original void_ccc credit retained. Click the image to read it at full resolution.', source: 'https://github.com/pym96/MA_training', kind: 'TEAM LEARNING / C++ REFERENCE', alt: 'Annotated C++ source and header examples explaining naming, includes, interfaces, and code conventions' },
@@ -36,10 +37,12 @@ export default function ProjectVisual({ id }: { id: string }) {
   if (id === 'skills') return <section className="engineering-notes" aria-labelledby="engineering-heading">
     <h3 id="engineering-heading">How I build</h3>
     <p>I start with the problem and the limits: what needs to work, what can fail, and what it costs to run. When I split a system into modules, I want each boundary to make the code easier to understand and change.</p>
-    <p>I check the behavior with tests and keep regression cases when I fix bugs. This library collects those practices as reusable instructions for the agents I work with, alongside my research and writing tools.</p>
+    <p>I check behavior with tests and keep regression cases when I fix bugs. I judge optimizations by the full cost on the target workload, and turn recurring mistakes into checks the tools can enforce. This library collects those practices alongside independent review and research-writing workflows.</p>
     <nav className="engineering-reading" aria-label="Read about my engineering practices">
       <a href="https://github.com/pym96/skills/tree/main/systems-design-reasoning" target="_blank" rel="noreferrer">Design reasoning ↗</a>
       <a href="https://github.com/pym96/skills/tree/main/regression-guard" target="_blank" rel="noreferrer">Testing &amp; regressions ↗</a>
+      <a href="https://github.com/pym96/skills/tree/main/optimization-review" target="_blank" rel="noreferrer">Optimization review ↗</a>
+      <a href="https://github.com/pym96/skills/tree/main/executable-contracts" target="_blank" rel="noreferrer">Executable contracts ↗</a>
     </nav>
   </section>;
   const workflow = workflows[id];
@@ -49,5 +52,5 @@ export default function ProjectVisual({ id }: { id: string }) {
     {id === 'pi-agent-platform' && <div className="skill-lenses">SSE stream → client · reconnect → cursor replay</div>}
     <figcaption>{workflow.caption} <a href={workflow.source} target="_blank" rel="noreferrer">Source ↗</a></figcaption>
   </figure>;
-  return <figure className="project-visual private-visual"><div className="visual-label"><span>AAAI 2027 / ACCEPTED</span><span>[ — ]</span></div><div className="private-art" aria-hidden="true">{'┌────────────────┐\n│   AAAI 2027    │\n└────────────────┘'}</div><figcaption>BVI · Accepted at AAAI 2027. Research visuals and code are not public yet.</figcaption></figure>;
+  return null;
 }

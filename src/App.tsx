@@ -8,7 +8,7 @@ type Category = { id: string; number: string; title: string; en: string; descrip
 const categories: Category[] = [
   { id: 'previous', number: '01', title: 'Previous Work', en: 'PREVIOUS WORK', description: 'Math in motion, creative code, and robotics.', glyph: '[ ]' },
   { id: 'current', number: '02', title: 'Current Work', en: 'CURRENT WORK', description: 'Agents, tools, and what I am building now.', glyph: '{ }' },
-  { id: 'academic', number: '03', title: 'Academic Work', en: 'ACADEMIC WORK', description: 'Research, collaborations, and forthcoming code.', glyph: '</>' },
+  { id: 'academic', number: '03', title: 'Academic Work', en: 'ACADEMIC WORK', description: '3D research, papers, and open-source code.', glyph: '</>' },
   { id: 'skills', number: '04', title: 'My Skills', en: 'MY SKILLS', description: 'Engineering judgment, encoded as skills.', glyph: '.*' },
 ];
 
@@ -141,7 +141,7 @@ export default function Home() {
         <section><span className="tiny">03 / SHARING</span><h3>Make the work understandable.</h3><p>I share what I learn through research tools, mathematical animations, and reusable agent skills.</p></section>
       </div>
       <div className="about-tags">LLM · AI AGENTS · POST-TRAINING · TOOL USE · EVALUATION</div>
-      <footer className="about-footer"><span>Away from the terminal: a meat lover.</span><a href="https://github.com/pym96" target="_blank" rel="noreferrer">Read my GitHub profile ↗</a></footer>
+      <footer className="about-footer"><span>Away from the terminal: a video game lover.</span><a href="https://github.com/pym96" target="_blank" rel="noreferrer">Read my GitHub profile ↗</a></footer>
     </dialog>
     <Infall active={phase === 'entering'} />
     <header className="topbar"><button className="wordmark" onClick={back} aria-label="Return to the black hole"><span>[/]</span> ryan.pan</button><nav className="profile-nav" aria-label="Profile"><button disabled={phase === 'entering'} onClick={() => about.current?.showModal()}>ABOUT ME</button><a href="https://github.com/pym96" target="_blank" rel="noreferrer">GITHUB ↗</a></nav><button className="motion" disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? 'Resume animation' : 'Pause animation'}>{paused ? '▷ RESUME' : 'Ⅱ PAUSE'}</button></header>

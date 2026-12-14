@@ -4,14 +4,14 @@ export const projects = [
     "title": "Pan Agent",
     "kind": "TERMINAL AGENT",
     "headline": "An agent you can inspect, approve, and replay.",
-    "description": "An installable terminal agent for local files and shell commands, with native workspace sandboxing, tool approvals, and saved-run replay. Supervised local delivery adds a builder and a separate executable reviewer that checks the candidate commit against your criteria.",
+    "description": "A terminal agent that reads and edits project files, runs shell commands with your approval, and saves runs for replay. Native workspace sandboxing sets the execution boundary; public-document reading brings source excerpts into coding conversations.",
     "tags": "TypeScript · Native sandbox · Review / replay",
     "id": "Pan-agent",
     "linkLabel": "Read the source",
     "url": "https://github.com/pym96/Pan-agent",
     "secondaryLabel": "Install from npm",
     "secondaryUrl": "https://www.npmjs.com/package/pan-agent",
-    "note": "npm release: 0.1.10. The 0.1.11 source candidate adds first-launch Keychain setup and public-document tools. The displayed recording is the v0.1.5 media release of the v0.1.4 TUI: one live Kimi Code response, with no tool calls; it does not demonstrate the later sandbox or delivery workflow.",
+    "note": "Available on npm: 0.1.11. Start with pan-agent configure, or try the offline demo without an API key. The recording below shows runtime v0.1.4 (v0.1.5 media release), so it predates the current sandbox and document-reading features.",
     "status": null
   },
   {
@@ -19,7 +19,7 @@ export const projects = [
     "title": "Pi Agent Platform",
     "kind": "EXPERIMENTAL SERVICE",
     "headline": "Keep agent history across reconnects and restarts.",
-    "description": "A Go / PostgreSQL service around the Pi SDK, with durable task history and streaming updates that resume after reconnects. It now includes a tested inference HTTP interface and an opt-in vLLM adapter, with recorded real-Qwen integration experiments.",
+    "description": "A Go / PostgreSQL service around the Pi SDK: task events survive restarts and SSE streams resume from a cursor. Pi owns model context; PostgreSQL owns task state and observable history. An optional vLLM path has recorded real-Qwen integration experiments.",
     "tags": "Go · PostgreSQL · SSE · Python / vLLM",
     "id": "pi-agent-platform",
     "linkLabel": "Explore the architecture",
@@ -184,15 +184,15 @@ export const projects = [
     "title": "BVI",
     "kind": "AAAI 2027 · ACCEPTED",
     "headline": "Beyond Vertex Interpolation: Mesh-Coupled Residual Appearance for Novel View Synthesis",
-    "description": "",
+    "description": "A mesh supplies geometry and visibility; a view-dependent neural residual restores appearance detail between vertices. Across 13 scenes at matched rendering scales, the released results report mean VGG-LPIPS of 0.260, compared with 0.329 for MeshSplatting.",
     "tags": "Novel view synthesis · Mesh-based rendering",
     "id": "bvi",
-    "linkLabel": null,
-    "url": null,
-    "secondaryLabel": null,
-    "secondaryUrl": null,
-    "note": "",
-    "status": "CODE NOT PUBLIC YET"
+    "linkLabel": "Explore the code",
+    "url": "https://github.com/pym96/BVI",
+    "secondaryLabel": "Paper & appendix",
+    "secondaryUrl": "https://arxiv.org/abs/2612.14535",
+    "note": "First-author work · Accepted at AAAI 2027. Code, per-scene results, and training instructions are public. Training requires an NVIDIA GPU and CUDA; datasets and trained checkpoints are not redistributed.",
+    "status": null
   },
   {
     "category": "academic",
@@ -206,7 +206,7 @@ export const projects = [
     "url": "https://github.com/SparklingPumpkin/MSR-3D",
     "secondaryLabel": "Project page & demos",
     "secondaryUrl": "https://sparklingpumpkin.github.io/MSR-3D/",
-    "note": "Inference code and pretrained matching weights are available. The project page includes interactive 3D examples and links to the scene data.",
+    "note": "Inference code v1.2.0 and bundled matching weights are public, paired with scene data v1.1.0. The project page includes interactive 3D examples and benchmark results.",
     "status": null
   }
 ];
