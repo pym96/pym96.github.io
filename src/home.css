@@ -80,3 +80,24 @@
 .universe:not(.phase-collection) .portal-home { padding:0; }
 .universe:not(.phase-collection) .category-orbits,
 .universe:not(.phase-collection) .center-caption { margin:0; }
+
+/* Keep the language selector on one line, even on narrow screens. */
+.universe .topbar { white-space: nowrap; }
+.universe:not(.phase-collection) .profile-nav, .universe:not(.phase-collection) .motion {
+  color: #536049;
+  font-size: 12px;
+  text-shadow: 0 0 4px var(--paper), 0 0 9px var(--paper);
+}
+html[lang=zh-CN] .category p { text-wrap: balance; }
+:lang(zh-CN) .collection h1, :lang(zh-CN) .work-entry h2, :lang(zh-CN) .post-row h2 { letter-spacing: 0; }
+html[lang=zh-CN] .universe:not(.phase-collection) .category h2 { letter-spacing: .05em; }
+html[lang=zh-CN] .universe:not(.phase-collection) .category-enter { font-size: 12px; }
+html[lang=zh-CN] .universe:not(.phase-collection) .size-control { font-size: 11px; }
+@media (max-width: 600px) {
+  .universe .topbar, .universe:not(.phase-collection) .topbar { left: 4%; right: 4%; top: 12px; gap: 6px; }
+  .universe .profile-nav, .universe:not(.phase-collection) .profile-nav { gap: 10px; font-size: 10px; letter-spacing: 0; }
+  .topbar .languages { font-size: 11px; }
+  .universe .topbar .wordmark span, .universe .topbar .motion span { display: none; }
+  .universe .topbar .motion { min-width: 24px; font-size: 14px; text-align: center; letter-spacing: 0; }
+  html[lang=zh-CN] .universe:not(.phase-collection) .category-enter { font-size: 10px; }
+}

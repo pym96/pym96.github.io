@@ -1,15 +1,21 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How far should a letter fall? · Ryan Pan</title>
+<title data-zh="一个字该往黑洞里掉多远？ · Ryan Pan">How far should a letter fall? · Ryan Pan</title>
 <meta name="description" content="On this homepage, the black hole pulls on the four section titles. Try following the arrow next to Projects while the letters move. The arrow drifts a little, but the area you can click stays put.">
 <link rel="canonical" href="https://pym96.github.io/blog/letters-with-gravity/">
 <link rel="icon" href="/favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Ryan Pan · Blog" href="/rss.xml">
 <link rel="stylesheet" href="/article.css">
+<link rel="stylesheet" href="/language.css">
+<script src="/language.js"></script>
 </head><body>
-<header><a href="/">[/] ryan.pan</a><a href="/#blog">← Blog</a></header>
-<main><article>
+<header><a href="/">[/] ryan.pan</a>
+<span class="languages" role="group" aria-label="语言 / Language">
+<button data-language="zh-CN" lang="zh-CN" aria-label="中文">中</button><span aria-hidden="true">/</span><button data-language="en" lang="en">English</button>
+</span>
+<a href="/#blog">← <span lang="en">Blog</span><span lang="zh-CN">博客</span></a></header>
+<main class="translated"><article lang="en">
 <div class="meta">Creative coding · <time datetime="2026-12-21">Dec 21, 2026</time> · <span>2 min read</span></div>
 <h1>How far should a letter fall?</h1>
 <p class="lead">On this homepage, the black hole pulls on the four section titles. Try following the arrow next to Projects while the letters move. The arrow drifts a little, but the area you can click stays put.</p>
@@ -25,6 +31,22 @@ const dy = Math.sin(wave) * 0.8 * strength
 <p>The quickest way to see the difference is to switch on <strong>Move</strong>, drag the black hole toward a title, and then put the pointer over the title.</p>
 <p><a href="https://github.com/pym96/pym96.github.io/blob/main/src/App.tsx">See the motion code ↗</a></p>
 
+</article><article lang="zh-CN">
+<div class="meta">创意编程 · <time datetime="2026-12-21">2026年12月21日</time> · <span>约 2 分钟</span></div>
+<h1>一个字该往黑洞里掉多远？</h1>
+<p class="lead">首页的黑洞会拉动四个栏目标题。盯着「项目」旁边的箭头看一会儿，你会发现箭头在轻轻漂移，鼠标能点到的区域却始终留在原处。</p>
+<h2>把运动拆成两层</h2>
+<p>渲染器把黑洞的位置发给页面。每个按钮从自己的中心向黑洞画一条假想的线，里面的内容沿着这条线偏移几个像素。离黑洞越近，引力就越强。</p>
+<p>第二层运动发生在单个字符上。相邻字符的相位略有不同，连起来就能看到一道波从标题上掠过。垂直方向的位移可以这样算：</p>
+<pre><code class="language-js">const wave = time * 0.9 + letterIndex * 0.3 + sectionIndex * 1.4
+const dy = Math.sin(wave) * 0.8 * strength
+</code></pre>
+<p>强度的上限是 1.8。即使达到上限，每个字符额外的上下位移也只有 1.44 像素。眼睛能捕捉到整行字的波动，单个字却依然贴近基线。</p>
+<h2>让鼠标有个稳定的落点</h2>
+<p>如果直接移动按钮，下一帧用来计算引力的矩形也会跟着移动。所以页面测量按钮的位置，只移动里面的内容。鼠标悬停或键盘聚焦时，整组内容会回到原位。开启系统的「减少动态效果」后，单个字符也会静止。</p>
+<p>想看出差别，可以<a href="/">回到首页</a>，点击<strong>开启拖动</strong>，把黑洞拖到某个标题附近，再把鼠标移到标题上。</p>
+<p><a href="https://github.com/pym96/pym96.github.io/blob/main/src/App.tsx">查看动画代码 ↗</a></p>
+
 </article></main>
-<footer><a href="/#blog">← All posts</a><a href="/rss.xml">RSS ↗</a></footer>
+<footer><a href="/#blog">← <span lang="en">All posts</span><span lang="zh-CN">全部文章</span></a><a href="/rss.xml">RSS ↗</a></footer>
 </body></html>

@@ -30,3 +30,11 @@ pre code { padding: 0; }
   body { font-size: 17px; padding: 0 20px; }
   .meta { font-size: 13px; }
 }
+
+html[lang=en] :is(span, .translated article)[lang=zh-CN],
+html[lang=zh-CN] :is(span, .translated article)[lang=en] { display: none; }
+article[lang=zh-CN] { line-height: 1.9; }
+article[lang=zh-CN] :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
+@media (max-width: 375px) {
+  header { font-size: 12px; }
+}

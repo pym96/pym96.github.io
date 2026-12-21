@@ -12,6 +12,14 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
  page.on('pageerror',e=>failures.push(`${width}: ${e.message}`));
  await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await page.waitForTimeout(400);
  await checkLayout(page,`${width} home`);
+ const chinese=page.getByRole('button',{name:'中文',exact:true});
+ const english=page.getByRole('button',{name:'English',exact:true});
+ assert.equal(await english.getAttribute('aria-pressed'),'true');
+ await chinese.click();
+ assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+ assert.equal(await page.locator('.category-0 h2').getAttribute('aria-label'),'项目');
+ await checkLayout(page,`${width} Chinese home`);
+ await english.click();
  assert.equal(await page.locator('.category').first().evaluate(e=>getComputedStyle(e).borderRadius),'0px','homepage keeps original unboxed entries');
  const bounds=await page.locator('.size-control').boundingBox();assert.ok(bounds.x>=0 && bounds.x+bounds.width<=width,`${width}: toolbar clipped`);
  const cards=await page.locator('.category').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom};}));
@@ -35,6 +43,13 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
     const states=await page.locator('.work-state').allTextContents();
     assert.equal(states.length,total);
     if(label!=='All')assert.ok(states.every(state=>state===label));
+    if(label==='In development'){
+     await chinese.click();
+     assert.deepEqual(await page.locator('.work-state').allTextContents(),Array(total).fill('开发中'));
+     await checkLayout(page,'Chinese projects');
+     await english.click();
+     assert.equal(await filter.getAttribute('aria-pressed'),'true');
+    }
     await checkLayout(page,label);
    }
   }
@@ -49,10 +64,17 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
   assert.ok(await page.locator('.post-row').count()>0);
   assert.ok((await page.locator('.post-meta').allTextContents()).every(t=>t.startsWith('Agent systems')));
   const title=await page.locator('.post-row h2').first().innerText();
+  await chinese.click();
+  assert.ok((await page.locator('.post-meta').allTextContents()).every(t=>t.startsWith('智能体系统')));
+  const chineseTitle=await page.locator('.post-row h2').first().innerText();
   await page.locator('.post-row').first().click();
   await page.waitForURL('**/blog/*/');
   await page.reload();
-  assert.equal(await page.locator('article h1').innerText(),title);
+  assert.equal(await page.locator('article:visible h1').innerText(),chineseTitle);
+  assert.equal(await page.locator('article:visible').getAttribute('lang'),'zh-CN');
+  await checkLayout(page,'Chinese article');
+  await english.click();
+  assert.equal(await page.locator('article:visible h1').innerText(),title);
   await checkLayout(page,'article');
   await page.getByRole('link',{name:'← All posts'}).click();
   await page.waitForSelector('.post-row');

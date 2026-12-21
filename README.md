@@ -39,7 +39,9 @@ This opening paragraph appears in the index and the RSS feed.
 Write the rest of the article here in Markdown.
 ```
 
-The build generates standalone HTML articles, the topic filters, the home counter and `/rss.xml` from the files in `posts/`. Newest dates appear first. Keep drafts outside that folder until they are ready to publish. Preview the index at `/#blog` and follow the same build and deploy steps above.
+For a Chinese translation, add `posts/reading-a-trace.zh.md` alongside the English source. Use the same date and format, translating the topic consistently across posts. Both versions share one URL and one listing. Articles without a translation display their English text.
+
+The build generates standalone HTML articles, the topic filters, the home counter and the English feed at `/rss.xml` from the files in `posts/`. Newest dates appear first. Keep drafts outside that folder until they are ready to publish. Preview the index at `/#blog` and follow the same build and deploy steps above.
 
 ## Credits
 
