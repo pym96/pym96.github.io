@@ -17,12 +17,29 @@ npm run dev
 
 ## Update content
 
-- `src/projects.ts`: work entries, links, and release status.
+- `src/projects.ts`: work entries and links. Entries in `projects` use either `In development` or `Completed` for their status.
+- `src/Collections.tsx`: project status filters and blog index.
 - `src/App.tsx`: four categories and interaction.
 - `src/globals.css`: responsive layout.
 - `public/experiments/horizon/`: ASCII renderer.
 
 Run `npm run build`, commit the updated source and `docs/`, then push to `main`. GitHub Pages automatically publishes from `main /docs` using its built-in deployment workflow. The generated `docs/` directory is tracked so publishing does not require a custom Actions workflow. No backend, API keys, or database are required.
+
+## Publish a blog post
+
+Create a Markdown file such as `posts/reading-a-trace.md`. The filename becomes the permanent URL at `/blog/reading-a-trace/`. Use lowercase letters, digits and hyphens. Separate the first three fields with blank lines and keep the summary in plain text.
+
+```md
+2026-12-21 | Agent systems
+
+# Reading a trace
+
+This opening paragraph appears in the index and the RSS feed.
+
+Write the rest of the article here in Markdown.
+```
+
+The build generates standalone HTML articles, the topic filters, the home counter and `/rss.xml` from the files in `posts/`. Newest dates appear first. Keep drafts outside that folder until they are ready to publish. Preview the index at `/#blog` and follow the same build and deploy steps above.
 
 ## Credits
 

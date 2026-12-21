@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Ryan Pan · Blog</title><link>https://pym96.github.io/#blog</link>
+<description>Notes on building software and doing research.</description>
+<item><title>How far should a letter fall?</title><link>https://pym96.github.io/blog/letters-with-gravity/</link>
+<guid>https://pym96.github.io/blog/letters-with-gravity/</guid><category>Creative coding</category>
+<pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate><description>On this homepage, the black hole pulls on the four section titles. Try following the arrow next to Projects while the letters move. The arrow drifts a little, but the area you can click stays put.</description></item>
+<item><title>What should an agent do when the browser disconnects?</title><link>https://pym96.github.io/blog/reconnecting-to-an-agent/</link>
+<guid>https://pym96.github.io/blog/reconnecting-to-an-agent/</guid><category>Agent systems</category>
+<pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate><description>The browser has seen event 42. The worker has already written event 43. When the tab reconnects, should it ask the model to run again?</description></item>
+</channel></rss>

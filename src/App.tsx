@@ -1,16 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { projects } from './projects';
-import ProjectVisual from './ProjectVisual';
+import { Blog, WorkList, entryLabel } from './Collections';
 
-type Category = { id: string; number: string; title: string; en: string; description: string; glyph: string };
+type Category = { id: string; number: string; title: string; description: string };
 const categories: Category[] = [
-  { id: 'previous', number: '01', title: 'Previous Work', en: 'PREVIOUS WORK', description: 'Math in motion, creative code, and robotics.', glyph: '[ ]' },
-  { id: 'current', number: '02', title: 'Current Work', en: 'CURRENT WORK', description: 'Agents, tools, and what I am building now.', glyph: '{ }' },
-  { id: 'academic', number: '03', title: 'Academic Work', en: 'ACADEMIC WORK', description: '3D research, papers, and open-source code.', glyph: '</>' },
-  { id: 'skills', number: '04', title: 'My Skills', en: 'MY SKILLS', description: 'Engineering judgment, encoded as skills.', glyph: '.*' },
+  { id: 'projects', number: '01', title: 'Projects', description: 'AI agents, robotics, and creative code.' },
+  { id: 'blog', number: '02', title: 'Blog', description: 'Notes on systems, research, and design.' },
+  { id: 'academic', number: '03', title: 'Academic Work', description: '3D research, papers, and open-source code.' },
+  { id: 'skills', number: '04', title: 'My Skills', description: 'Engineering judgment, encoded as skills.' },
 ];
+
+function currentCategory() {
+  return categories.find(c => location.hash === '#' + c.id) ?? null;
+}
 
 function Infall({ active }: { active: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -48,8 +51,8 @@ function Infall({ active }: { active: boolean }) {
 }
 
 export default function Home() {
-  const [phase, setPhase] = useState<'home' | 'entering' | 'collection'>('home');
-  const [selected, setSelected] = useState<Category | null>(null);
+  const [phase, setPhase] = useState<'home' | 'entering' | 'collection'>(() => currentCategory() ? 'collection' : 'home');
+  const [selected, setSelected] = useState<Category | null>(currentCategory);
   const [paused, setPaused] = useState(false);
   const [moveEnabled, setMoveEnabled] = useState(false);
   const drag = useRef<{ id: number; x: number; y: number; holeX: number; holeY: number } | null>(null);
@@ -60,7 +63,7 @@ export default function Home() {
   const iframe = useRef<HTMLIFrameElement>(null);
   const about = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const trigger = useRef<string | null>(null);
+  const trigger = useRef<string | null>(selected?.id ?? null);
   function scene(action: string, delta = 0) { iframe.current?.contentWindow?.postMessage({ type: 'portfolio-scene', action, delta }, location.origin); }
   function toggleMovement() {
     const enabled = !moveEnabled;
@@ -68,7 +71,14 @@ export default function Home() {
     setMoveEnabled(enabled);
     scene(enabled ? 'enable-move' : 'disable-move');
   }
+  function openCollection(category: Category) {
+    if (location.hash !== '#' + category.id) history.pushState(null, '', '#' + category.id);
+    setSelected(category);
+    setPhase('collection');
+    window.scrollTo({ top: 0 });
+  }
   function back() {
+    if (currentCategory()) history.pushState(null, '', location.pathname + location.search);
     if (timer.current) clearTimeout(timer.current);
     lock.current = false; setPhase('home'); setSelected(null); window.scrollTo({ top: 0 }); scene(paused ? 'pause' : 'play');
     requestAnimationFrame(() => {
@@ -78,9 +88,9 @@ export default function Home() {
   function enter(category: Category) {
     if (lock.current) return;
     lock.current = true; trigger.current = category.id; setSelected(category);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setPhase('collection'); return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { openCollection(category); return; }
     setPhase('entering'); if (!paused) scene('feed');
-    timer.current = setTimeout(() => { setPhase('collection'); }, 1550);
+    timer.current = setTimeout(() => openCollection(category), 1550);
   }
   useEffect(() => {
     function onMessage(e: MessageEvent) {
@@ -116,6 +126,19 @@ export default function Home() {
   }, []);
   useEffect(() => {
     if (phase === 'collection') { window.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }); }
+  }, [phase, selected]);
+  useEffect(() => {
+    function syncLocation() {
+      if (timer.current) clearTimeout(timer.current);
+      const category = currentCategory();
+      if (!category) return back();
+      trigger.current = category.id;
+      openCollection(category);
+    }
+    addEventListener('hashchange', syncLocation);
+    return () => removeEventListener('hashchange', syncLocation);
+  }, [paused]);
+  useEffect(() => {
     function key(e: KeyboardEvent) { if (e.key === 'Escape' && phase !== 'home' && !about.current?.open && !document.fullscreenElement) back(); }
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, [phase, paused]);
@@ -170,7 +193,7 @@ export default function Home() {
       />}
       <div className="category-orbits">{categories.map((category, index) => <button key={category.id} data-category={category.id} className={`category category-${index} ${selected?.id === category.id ? 'chosen' : ''}`} disabled={phase !== 'home'} onClick={() => enter(category)}>
         <div className="category-content"><div className="category-meta"><span className="category-number">{category.number}</span><span className="category-arrow">↗</span></div>
-        <h2 aria-label={category.title}><span aria-hidden="true">{category.title.split(' ').map((word, wi) => <span className="gravity-word" key={wi}>{[...word].map((letter, i) => <span className="gravity-letter" key={i}>{letter}</span>)}{' '}</span>)}</span></h2><p>{category.description}</p><span className="category-enter">[ EXPLORE {projects.filter(project => project.category === category.id).length} {category.id === 'skills' ? 'LIBRARY' : 'WORKS'} ]</span></div>
+        <h2 aria-label={category.title}><span aria-hidden="true">{category.title.split(' ').map((word, wi) => <span className="gravity-word" key={wi}>{[...word].map((letter, i) => <span className="gravity-letter" key={i}>{letter}</span>)}{' '}</span>)}</span></h2><p>{category.description}</p><span className="category-enter">[ {entryLabel(category.id)} ]</span></div>
       </button>)}</div>
       <div className="size-control" aria-label="Black hole size"><button className="move-toggle" aria-label="Move black hole" aria-pressed={moveEnabled} disabled={!ready || phase !== 'home'} onClick={toggleMovement}>{moveEnabled ? 'MOVE ON · DRAG' : 'MOVE OFF'}</button><span>SCROLL TO RESIZE</span><button aria-label="Shrink black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', 100)}>−</button><button aria-label="Reset black hole size" disabled={!ready || phase !== 'home'} onClick={() => scene('reset-size')}>RESET</button><button aria-label="Enlarge black hole" disabled={!ready || phase !== 'home'} onClick={() => scene('resize', -100)}>+</button></div>
       <div className="center-reticle" aria-hidden="true">+<span>+</span></div>
@@ -178,14 +201,9 @@ export default function Home() {
     </section>}
     {phase === 'collection' && selected && <section className="collection" aria-label={`${selected.title} collection`}>
       <button className="back" onClick={back}>← Back to the center <span>ESC</span></button>
-      <div className="collection-heading"><span className="tiny">WORK / {selected.number}</span><h1 ref={heading} tabIndex={-1}>{selected.title}<span>.</span></h1><p>{selected.description}</p></div>
-      <nav className="collection-nav" aria-label="Switch category">{categories.map(c => <button key={c.id} aria-label={c.title} aria-current={selected.id === c.id ? 'page' : undefined} onClick={() => { setSelected(c); window.scrollTo({ top: 0 }); }}>{c.number} / {c.title}</button>)}</nav>
-      {selected.id === 'previous' && <nav className="work-channels" aria-label="More creative work"><span>ELSEWHERE /</span><a href="https://github.com/pym1900" target="_blank" rel="noreferrer">pym1900 ↗</a><a href="https://space.bilibili.com/496878537" target="_blank" rel="noreferrer">Bilibili ↗</a><a href="https://www.xiaohongshu.com/user/profile/65e5b215000000000500ac51" target="_blank" rel="noreferrer">Xiaohongshu ↗</a></nav>}
-      <div className="project-list">{projects.filter(project => project.category === selected.id).map((project, index) => <article className={`work-entry ${project.category === 'skills' ? 'skills-entry' : ''}`} key={project.id}>
-        <div className="work-index">{String(index + 1).padStart(2, '0')}</div>
-        <div className="work-body">{project.category !== 'skills' && <span className="work-kind">{project.kind}</span>}<h2>{project.title}</h2><ProjectVisual id={project.id} />{(project.category === 'academic' || !project.description) && <p className="project-summary">{project.headline}</p>}{project.description && project.category !== 'skills' && <p>{project.description}</p>}{project.category !== 'skills' && <div className="tags">{project.tags}</div>}{project.note && <details className="project-notes"><summary>Notes & attribution</summary><p className="credit">{project.note}</p></details>}</div>
-        <div className="project-links">{project.url ? <a href={project.url} target="_blank" rel="noreferrer">{project.linkLabel} ↗</a> : <span className="project-status">{project.status}</span>}{project.secondaryUrl && <a href={project.secondaryUrl} target="_blank" rel="noreferrer">{project.secondaryLabel} ↗</a>}</div>
-      </article>)}</div>
+      <div className="collection-heading"><span className="tiny">INDEX / {selected.number}</span><h1 ref={heading} tabIndex={-1}>{selected.title}<span>.</span></h1><p>{selected.description}</p></div>
+      <nav className="collection-nav" aria-label="Switch category">{categories.map(c => <button key={c.id} aria-label={c.title} aria-current={selected.id === c.id ? 'page' : undefined} onClick={() => openCollection(c)}>{c.number} / {c.title}</button>)}</nav>
+      {selected.id === 'blog' ? <Blog /> : <WorkList key={selected.id} category={selected.id} />}
       <footer className="collection-footer"><a href="https://github.com/pym96?tab=repositories" target="_blank" rel="noreferrer">MORE ON GITHUB ↗</a><button onClick={back}>Back to the center ↗</button></footer>
     </section>}
     <footer className="bottom-bar"><span><i />{phase === 'entering' ? 'ENTERING SUBSPACE' : phase === 'collection' ? `SPACE ${selected?.number}` : paused ? 'TIME SUSPENDED' : ready ? 'GRAVITY IS ACTIVE' : 'INITIALIZING GRAVITY'}</span><a className="book-credit" href="https://www.gutenberg.org/ebooks/1998" target="_blank" rel="noreferrer" title="Friedrich Nietzsche · Thomas Common translation · Prologue §1">TEXT: THUS SPAKE ZARATHUSTRA / NIETZSCHE ↗</a></footer>

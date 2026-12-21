@@ -20,11 +20,47 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
  await page.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await page.locator('dialog').evaluate(e=>e.open),true);
  await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').evaluate(e=>e.open),false);
  await page.locator('.category-2').click();assert.ok(parseFloat(await page.locator('.work-entry').first().evaluate(e=>getComputedStyle(e).borderRadius))>=24,'collection keeps Apple panels');assert.equal(await page.locator('.work-entry').count(),2);
- for(const [name,count] of [['Previous Work',8],['Current Work',3],['Academic Work',2],['My Skills',1]]){
-  await page.getByRole('button',{name,exact:true}).click();assert.equal(await page.locator('.work-entry').count(),count);
+ for(const [name,count] of [['Projects',11],['Blog',null],['Academic Work',2],['My Skills',1]]){
+  await page.getByRole('button',{name,exact:true}).click();
+  if(name==='Blog'){
+   assert.ok(await page.locator('.post-row').count()>0);
+  }else{
+   assert.equal(await page.locator('.work-entry').count(),count);
+  }
+  if(name==='Projects'){
+   for(const [label,total] of [['Completed',8],['In development',3],['All',11]]){
+    const filter=page.getByRole('group',{name:'Filter by project status'}).getByRole('button',{name:new RegExp('^'+label)});
+    await filter.click();
+    assert.equal(await filter.getAttribute('aria-pressed'),'true');
+    const states=await page.locator('.work-state').allTextContents();
+    assert.equal(states.length,total);
+    if(label!=='All')assert.ok(states.every(state=>state===label));
+    await checkLayout(page,label);
+   }
+  }
   await checkLayout(page,`${width} ${name}`);
  }
  await page.keyboard.press('Escape');assert.equal(await page.locator('.category').count(),4);
+ if(width===390||width===1440 && height===1000){
+  await page.locator('.category-1').click();
+  const all=await page.locator('.post-row').count();
+  const topic=page.getByRole('button',{name:/^Agent systems/});
+  await topic.click();
+  assert.ok(await page.locator('.post-row').count()>0);
+  assert.ok((await page.locator('.post-meta').allTextContents()).every(t=>t.startsWith('Agent systems')));
+  const title=await page.locator('.post-row h2').first().innerText();
+  await page.locator('.post-row').first().click();
+  await page.waitForURL('**/blog/*/');
+  await page.reload();
+  assert.equal(await page.locator('article h1').innerText(),title);
+  await checkLayout(page,'article');
+  await page.getByRole('link',{name:'← All posts'}).click();
+  await page.waitForSelector('.post-row');
+  assert.equal(await page.locator('.post-row').count(),all);
+  await page.getByRole('button',{name:'Projects',exact:true}).click();
+  await page.goBack();
+  await page.waitForSelector('.post-row');
+ }
  await page.close();console.log('PASS responsive',width,height);
 }
 // Full-motion interaction path: transition, resizing, pointer movement and keyboard focus.
@@ -44,17 +80,17 @@ const before=await frame.evaluate(()=>window.__demo.state.hole);
 await page.mouse.move(720,500);await page.mouse.down();await page.mouse.move(790,530,{steps:5});await page.mouse.up();
 const after=await frame.evaluate(()=>window.__demo.state.hole);assert.notDeepEqual(after,before,'drag moves scene');
 await page.getByRole('button',{name:'Move black hole',exact:true}).click();
-await page.locator('.category-1').click();await page.waitForSelector('.collection');assert.equal(await page.locator('.work-entry').count(),3);
+await page.locator('.category-0').click();await page.waitForSelector('.collection');assert.equal(await page.locator('.work-entry').count(),11);
 const video=page.locator('video').first();await video.evaluate(v=>{v.muted=true;return v.play()});await page.waitForTimeout(250);assert.ok(await video.evaluate(v=>v.currentTime>0),'video playback');
 await page.getByRole('button',{name:'Academic Work',exact:true}).click();
 await page.getByRole('button',{name:'Academic Work',exact:true}).focus();await page.keyboard.press('Tab');await page.keyboard.press('Enter');
 assert.ok(await page.locator('.collection-heading h1').innerText().then(s=>s.includes('My Skills')),'category keyboard navigation');
-await page.keyboard.press('Escape');await page.waitForFunction(()=>document.activeElement?.matches('.category-1')); 
+await page.keyboard.press('Escape');await page.waitForFunction(()=>document.activeElement?.matches('.category-0'));
 await page.close();console.log('PASS interactions');
 // CSS fallback still exposes operable controls when WebGL2 is unavailable.
 const fallback=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
 await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl2')return null;return original.call(this,type,...args)}});
-await fallback.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await fallback.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await fallback.locator('dialog').evaluate(e=>e.open),true);await fallback.keyboard.press('Escape');await fallback.locator('.category-2').click();await fallback.getByRole('button',{name:'Current Work',exact:true}).click();assert.equal(await fallback.locator('.work-entry').count(),3);await checkLayout(fallback,'WebGL fallback');
+await fallback.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await fallback.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await fallback.locator('dialog').evaluate(e=>e.open),true);await fallback.keyboard.press('Escape');await fallback.locator('.category-2').click();await fallback.getByRole('button',{name:'Projects',exact:true}).click();assert.equal(await fallback.locator('.work-entry').count(),11);await checkLayout(fallback,'WebGL fallback');
 await fallback.close();console.log('PASS no WebGL2 fallback');
 assert.deepEqual(failures,[]);
 } finally { await browser.close(); }

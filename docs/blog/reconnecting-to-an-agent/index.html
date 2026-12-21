@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should an agent do when the browser disconnects? · Ryan Pan</title>
+<meta name="description" content="The browser has seen event 42. The worker has already written event 43. When the tab reconnects, should it ask the model to run again?">
+<link rel="canonical" href="https://pym96.github.io/blog/reconnecting-to-an-agent/">
+<link rel="icon" href="/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Ryan Pan · Blog" href="/rss.xml">
+<link rel="stylesheet" href="/article.css">
+</head><body>
+<header><a href="/">[/] ryan.pan</a><a href="/#blog">← Blog</a></header>
+<main><article>
+<div class="meta">Agent systems · <time datetime="2026-12-21">Dec 21, 2026</time> · <span>2 min read</span></div>
+<h1>What should an agent do when the browser disconnects?</h1>
+<p class="lead">The browser has seen event 42. The worker has already written event 43. When the tab reconnects, should it ask the model to run again?</p>
+<p>Suppose the agent was editing a file. The new text may already be on disk, even if the browser never received the last line of output. Repeating the request could apply an edit twice. A broken connection tells us very little about what happened to the work.</p>
+<h2>Give the reader a cursor</h2>
+<p>In <a href="https://github.com/pym96/pi-agent-platform">Pi Agent Platform</a>, PostgreSQL keeps the task and its committed events. The Pi SDK manages the model context. The stream is how the browser reads the events. Closing it leaves the task alone.</p>
+<p>For the example above, the browser keeps the task ID and the last event it saw. When it reconnects with cursor <code>42</code>, the service can read event <code>43</code> from storage and continue streaming from there. The model doesn&#39;t have to reconstruct the missing output.</p>
+<h2>What if the worker disappears too?</h2>
+<p>Now suppose the worker wrote the file and crashed before recording the result. The event log can tell us what the service committed. It can&#39;t tell us whether the file changed. Pi exposes that uncertainty and leaves the decision to retry explicit.</p>
+<p>That distinction suggests a useful pair of tests. Disconnect a reader during a run and check that it can catch up. Then interrupt a worker after a side effect and check that recovery doesn&#39;t quietly repeat the action.</p>
+<p><a href="https://github.com/pym96/pi-agent-platform/tree/main/service">Read the service design and recovery notes ↗</a></p>
+
+</article></main>
+<footer><a href="/#blog">← All posts</a><a href="/rss.xml">RSS ↗</a></footer>
+</body></html>

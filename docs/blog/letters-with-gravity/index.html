@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far should a letter fall? · Ryan Pan</title>
+<meta name="description" content="On this homepage, the black hole pulls on the four section titles. Try following the arrow next to Projects while the letters move. The arrow drifts a little, but the area you can click stays put.">
+<link rel="canonical" href="https://pym96.github.io/blog/letters-with-gravity/">
+<link rel="icon" href="/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Ryan Pan · Blog" href="/rss.xml">
+<link rel="stylesheet" href="/article.css">
+</head><body>
+<header><a href="/">[/] ryan.pan</a><a href="/#blog">← Blog</a></header>
+<main><article>
+<div class="meta">Creative coding · <time datetime="2026-12-21">Dec 21, 2026</time> · <span>2 min read</span></div>
+<h1>How far should a letter fall?</h1>
+<p class="lead">On this homepage, the black hole pulls on the four section titles. Try following the arrow next to Projects while the letters move. The arrow drifts a little, but the area you can click stays put.</p>
+<h2>Two kinds of movement</h2>
+<p>The renderer sends the black hole’s position to the page. Each button measures the direction from its center to the hole. Its contents move a few pixels in that direction, with a stronger pull nearby.</p>
+<p>The letters get a second motion. Each one has a slightly different phase, so the wave travels along the word. In the vertical direction, the calculation looks like this:</p>
+<pre><code class="language-js">const wave = time * 0.9 + letterIndex * 0.3 + sectionIndex * 1.4
+const dy = Math.sin(wave) * 0.8 * strength
+</code></pre>
+<p>The strength tops out at 1.8. Even at that limit, the extra vertical motion is only 1.44 pixels. The eye picks up the wave across the whole word while each letter stays close to its baseline.</p>
+<h2>A steady target</h2>
+<p>Moving the button itself would also move the rectangle used to calculate its next position. Instead, the page measures the button and moves the contents inside it. Hovering or focusing the button removes the pull on that inner group. With reduced motion enabled, the letters stay still too.</p>
+<p>The quickest way to see the difference is to switch on <strong>Move</strong>, drag the black hole toward a title, and then put the pointer over the title.</p>
+<p><a href="https://github.com/pym96/pym96.github.io/blob/main/src/App.tsx">See the motion code ↗</a></p>
+
+</article></main>
+<footer><a href="/#blog">← All posts</a><a href="/rss.xml">RSS ↗</a></footer>
+</body></html>

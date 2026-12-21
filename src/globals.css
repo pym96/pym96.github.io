@@ -251,3 +251,54 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   .collection-nav { gap: 10px 18px; }
   .collection-nav button { font-size: 12px; }
 }
+
+/* Collection indexes */
+.project-bar, .blog-bar, .filters, .work-kind {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.project-bar, .blog-bar {
+  justify-content: space-between;
+  margin: -10px 0 24px;
+}
+.project-bar .work-channels { margin: 0; gap: 10px 16px; }
+.filters button, .blog-bar a {
+  padding: 9px 0;
+  color: #59634f;
+  font: 14px/1.5 var(--mono);
+}
+.filters button span { color: #67705f; font-size: 12px; }
+.filters button[aria-pressed=true], .filters button:hover, .blog-bar a:hover {
+  color: #273321;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.work-state { font: 14px/1.6 var(--mono); letter-spacing: 0; color: #555e52; }
+.work-state::before { content: '✓ '; }
+.work-state[data-active=true] { color: #456233; }
+.work-state[data-active=true]::before { content: '● '; font-size: 12px; }
+.post-list { background: var(--paper); border-block: 1px solid var(--surface-border); }
+.post-list article + article { border-top: 1px solid var(--surface-border); }
+.post-row {
+  display: grid;
+  grid-template-columns: 8rem 1fr auto;
+  gap: 24px;
+  padding: 34px 4px;
+}
+.post-row time, .post-meta { font: 14px/1.6 var(--mono); color: #59634f; }
+.post-row h2 { font: 600 clamp(24px, 3vw, 30px)/1.25 var(--sans); letter-spacing: -.7px; margin: 10px 0; }
+.post-row p { max-width: 66ch; font: 18px/1.65 var(--sans); color: #42454c; }
+.post-row > span { color: #59634f; font: 22px/1 var(--mono); }
+.post-row:is(:hover,:focus-visible) h2 { color: #405b30; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+@media (max-width: 700px) {
+  .collection-nav { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; }
+  .collection-nav button { justify-self: start; }
+  .filters { gap: 0 16px; }
+  .filters button, .blog-bar a { font-size: 13px; }
+  .project-bar, .blog-bar { margin-inline: 8px; }
+  .post-row { padding: 24px 8px; grid-template-columns: 1fr auto; gap: 8px; }
+  .post-row > div { grid-row: 2; grid-column: 1/-1; }
+  .post-row p { font-size: 17px; }
+}

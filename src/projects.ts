@@ -1,6 +1,6 @@
 export const projects = [
   {
-    "category": "current",
+    "category": "projects",
     "title": "Pan Agent",
     "kind": "TERMINAL AGENT",
     "headline": "An agent you can inspect, approve, and replay.",
@@ -11,11 +11,11 @@ export const projects = [
     "url": "https://github.com/pym96/Pan-agent",
     "secondaryLabel": "Install from npm",
     "secondaryUrl": "https://www.npmjs.com/package/pan-agent",
-    "note": "Available on npm: 0.1.11. Start with pan-agent configure, or try the offline demo without an API key. The recording below shows runtime v0.1.4 (v0.1.5 media release), so it predates the current sandbox and document-reading features.",
-    "status": null
+    "note": "Available on npm: 0.1.11. Start with pan-agent configure, or try the offline demo without an API key. The recording above shows runtime v0.1.4 (v0.1.5 media release), so it predates the current sandbox and document-reading features.",
+    "status": "In development"
   },
   {
-    "category": "current",
+    "category": "projects",
     "title": "Pi Agent Platform",
     "kind": "EXPERIMENTAL SERVICE",
     "headline": "Keep agent history across reconnects and restarts.",
@@ -27,10 +27,10 @@ export const projects = [
     "secondaryLabel": "Read the vLLM integration evidence",
     "secondaryUrl": "https://github.com/pym96/pi-agent-platform/tree/main/docs/evidence/pi-vllm-serve-20261111",
     "note": "Experimental single-owner service. The default endpoint remains a deterministic fixture, not an LLM. November 14 real-model profiles and independent stage reviews are documented; final exact-commit acceptance remains pending. These experiments do not establish production capacity.",
-    "status": null
+    "status": "In development"
   },
   {
-    "category": "current",
+    "category": "projects",
     "title": "Even Letters Have Gravity",
     "kind": "THIS WEBSITE",
     "headline": "A personal universe made of characters.",
@@ -42,10 +42,10 @@ export const projects = [
     "secondaryLabel": "Original renderer",
     "secondaryUrl": "https://github.com/SiddDevZ/horizon",
     "note": "Adapted from SiddDevZ / horizon (MIT). The original black-hole renderer belongs to its credited author.",
-    "status": null
+    "status": "In development"
   },
   {
-    "category": "previous",
+    "category": "projects",
     "title": "Go2 Adaptive LIO",
     "kind": "ROBOTICS / SIMULATION",
     "headline": "Put locomotion and mapping in the same world.",
@@ -57,10 +57,10 @@ export const projects = [
     "secondaryLabel": null,
     "secondaryUrl": null,
     "note": "Integrates Faster-LIO, Unitree Guide, and ONNX Runtime; upstream projects are credited in the repository.",
-    "status": null
+    "status": "Completed"
   },
   {
-    "category": "previous",
+    "category": "projects",
     "title": "Unitree Go2 Adaptive RL",
     "kind": "ROBOTICS / LEARNING",
     "headline": "Train a quadruped policy, then watch it move.",
@@ -72,10 +72,10 @@ export const projects = [
     "secondaryLabel": null,
     "secondaryUrl": null,
     "note": "Built with the legged_gym and rsl_rl ecosystem. See the repository for environment requirements.",
-    "status": null
+    "status": "Completed"
   },
   {
-    "category": "previous",
+    "category": "projects",
     "title": "MA Sentry",
     "kind": "ROBOTICS / SYSTEM INTEGRATION",
     "headline": "Connect localization, planning, and robot control.",
@@ -87,10 +87,10 @@ export const projects = [
     "secondaryLabel": "View the RViz clip",
     "secondaryUrl": "https://github.com/pym96/MA_Sentry/assets/105438207/54a1b719-e381-4962-ab62-0fa8ce5e9e83",
     "note": "Team project integrating upstream components including Faster-LIO and the CMU autonomous exploration environment. The README recommends the final branch. The short mapping clip is the recording linked in the README.",
-    "status": null
+    "status": "Completed"
   },
   {
-    "category": "previous",
+    "category": "projects",
     "title": "Warehouse Omni Navigation",
     "kind": "ROBOTICS / NAVIGATION",
     "headline": "A simulated warehouse for an omnidirectional robot.",
@@ -102,10 +102,10 @@ export const projects = [
     "secondaryLabel": null,
     "secondaryUrl": null,
     "note": "",
-    "status": null
+    "status": "Completed"
   },
   {
-    "category": "previous",
+    "category": "projects",
     "title": "PCA, in Motion",
     "kind": "MATH / VISUALIZATION",
     "headline": "Make plane fitting visible.",
@@ -117,10 +117,10 @@ export const projects = [
     "secondaryLabel": "Watch the explainer",
     "secondaryUrl": "https://www.bilibili.com/video/BV13bsVzMEAB/",
     "note": "Animation source archive; the README notes that some scenes may require external data.",
-    "status": null
+    "status": "Completed"
   },
   {
-    "category": "previous",
+    "category": "projects",
     "title": "Bézier Curves & Manim",
     "kind": "MATH / ANIMATION",
     "headline": "From control points to motion.",
@@ -132,10 +132,10 @@ export const projects = [
     "secondaryLabel": "Watch on Bilibili",
     "secondaryUrl": "https://www.bilibili.com/video/BV1MkVwzzECU/",
     "note": "Published as 自动驾驶中的路径生成基础——多段贝塞尔曲线 on Bilibili. The portfolio uses a 360p copy with original audio; the source repository also includes interpolation and Newton’s method animations.",
-    "status": null
+    "status": "Completed"
   },
   {
-    "category": "previous",
+    "category": "projects",
     "title": "MA Training",
     "kind": "ENGINEERING / TEAM LEARNING",
     "headline": "Build shared engineering habits.",
@@ -147,10 +147,10 @@ export const projects = [
     "secondaryLabel": null,
     "secondaryUrl": null,
     "note": "The code-style illustration is reference material supplied for this page; its original void_ccc author credit remains visible. The repository collects training notes and external references.",
-    "status": null
+    "status": "Completed"
   },
   {
-    "category": "previous",
+    "category": "projects",
     "title": "ASCII Rotation Cube",
     "kind": "CREATIVE CODE / C++",
     "headline": "A rotating solid, drawn with characters.",
@@ -162,7 +162,7 @@ export const projects = [
     "secondaryLabel": null,
     "secondaryUrl": null,
     "note": "Preview captured from an actual run of rotation_cube.cc, compiled without source changes using C++11. Terminal output is centered and typeset for the web; the geometry and animation come from the original executable.",
-    "status": null
+    "status": "Completed"
   },
   {
     "category": "skills",
