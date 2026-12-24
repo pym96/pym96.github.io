@@ -52,3 +52,9 @@ The Pi Agent Platform diagram summarizes its documented workflow. The skills sec
 - Pan Agent npm registry reports 0.1.11; the older recording and its version attribution remain unchanged.
 - MSR-3D README reports code v1.2.0 with data v1.1.0. Pi integration evidence still marks final exact-SHA acceptance pending.
 - Skills descriptions follow the current public library, including optimization-review and executable-contracts. About interests follow the GitHub profile README.
+
+## December 24 · Pan Agent screenshot support
+
+- The owner's Pan-Agent-Homepage-20261224 handoff supplies the five original files under `public/media/pan-agent/`. The MP4, cover, English transcript, on-screen poster and print PDF match the delivery checksums. The Chinese transcript is a translation for this site.
+- The silent 44-second illustration uses scripted model replies and real local tools in its offline task. The separate screenshot example at 00:29 targets [the merged revision](https://github.com/pym96/Pan-agent/pull/268), not npm 0.1.14. The timings and controls follow the delivered HTML player. The new video replaces the historical Markdown clip on the project card.
+- [Test results](https://github.com/pym96/Pan-agent/issues/266#issuecomment-8028793069) and [hosted CI](https://github.com/pym96/Pan-agent/actions/runs/51557316271) refer to the source change. The video illustrates the interaction and does not document live provider calls.

@@ -302,3 +302,30 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   .post-row > div { grid-row: 2; grid-column: 1/-1; }
   .post-row p { font-size: 17px; }
 }
+
+.pan-walkthrough video { aspect-ratio: 16 / 9; background: #101c21; }
+.pan-chapters {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px 12px;
+  padding: 8px 20px 0;
+}
+.pan-chapters button {
+  text-align: left;
+  padding: 8px 0;
+  font: 15px/1.5 var(--sans);
+  border-bottom: 2px solid var(--surface-border);
+  color: #424a3d;
+}
+.pan-chapters time { display: block; font: 13px/1.6 var(--mono); color: #59634f; }
+.pan-chapters button:is(:hover, [aria-current]) { border-color: #506a3e; color: #273321; }
+.pan-chapters button[aria-current] { font-weight: 600; }
+.pan-resources { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; }
+@media (max-width: 830px) {
+  .pan-chapters { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 490px) {
+  .pan-chapters { grid-template-columns: repeat(3, 1fr); padding-inline: 12px; gap: 0 8px; }
+  .pan-chapters button { font-size: 14px; }
+  .pan-walkthrough figcaption { padding-inline: 12px; }
+}

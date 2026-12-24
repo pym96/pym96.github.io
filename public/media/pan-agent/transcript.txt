@@ -1,0 +1,42 @@
+Pan Agent — Run once. Replay the record.
+English · 44 seconds · Silent illustrated walkthrough
+
+00:00   Ask Pan
+Pan Agent is a coding agent for your terminal. In the offline demo, the
+user asks “Create hello.js, run it, and read it back.” The example uses
+a scripted model and real trusted-local tools in a prepared workspace.
+The animation condenses the terminal output.
+
+00:05   Write the file
+The top of the illustrated terminal shows the file hello.js. The write
+tool updates its contents to one line of JavaScript.
+console.log("PAN_DEMO_OK");
+
+00:10   Review the command
+The proposed shell command, node hello.js, appears in orange. In this
+demo the shell runs on the host. The user checks the command and changes
+the selection from Deny to Allow once, then presses Enter.
+
+00:16   Check the output
+Node prints PAN_DEMO_OK. A green check appears next to this output.
+Pan then reads hello.js back from disk.
+
+00:22   Replay saved events
+In Pan, use :runs to find a saved ID. Replace RUN_ID in :replay RUN_ID
+with that ID. The same display now shows three recorded tool events in
+order — write, bash, read. Replay calls neither the model nor the tools.
+
+00:29   Ask about a screenshot
+A separate source-build example shows a synthetic PNG called Agent Shot.png
+and the question “Read this”. Enter reviews the path. Tab grants one local
+read. Enter sends the original PNG, including metadata, to Kimi Code.
+This turn uses no previous history or tools. Pan saves the question and
+answer. This feature is not included in npm 0.1.14.
+
+00:38   Try the offline demo
+Use an interactive terminal with npm and Node.js 22.19.0 or later.
+npm install -g pan-agent
+pan-agent demo
+
+The demo itself needs no API key. Check the project for platform requirements.
+https://github.com/pym96/Pan-agent

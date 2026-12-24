@@ -1,3 +1,4 @@
+import PanWalkthrough from './PanWalkthrough';
 import { useChinese } from './language';
 import { useEffect, useRef } from 'react';
 
@@ -8,7 +9,6 @@ const visuals: Record<string, Visual> = {
   'cc_geometry': { image: 'ascii-cube.webp', video: 'ascii-cube.mp4', caption: 'Actual output from rotation_cube.cc, compiled and run locally. Terminal characters are centered and typeset for this preview.', source: 'https://github.com/pym1900/cc_geometry/blob/main/rotation_cube.cc', kind: 'C++ / EXECUTABLE OUTPUT', alt: 'An ASCII cube rotating in three dimensions, with different characters on each face' },
   'MA_training': { image: 'ma-training.png', imageTarget: '/media/ma-training.png', caption: 'C++ style reference for team learning; original void_ccc credit retained. Click the image to read it at full resolution.', source: 'https://github.com/pym96/MA_training', kind: 'TEAM LEARNING / C++ REFERENCE', alt: 'Annotated C++ source and header examples explaining naming, includes, interfaces, and code conventions' },
   'math-animation': { image: 'bezier-published.webp', video: 'bezier-published.mp4', caption: 'My published tutorial on piecewise Bézier curves and path generation for autonomous driving. Full video; higher-resolution playback on Bilibili.', source: 'https://www.bilibili.com/video/BV1MkVwzzECU/', kind: 'MANIM / PUBLISHED TUTORIAL', alt: 'Piecewise Bézier curves with control points and continuity constraints, from my path-generation tutorial' },
-  'Pan-agent': { image: 'pan-agent-markdown.webp', video: 'pan-agent-markdown.mp4', caption: 'Live Markdown streaming in the installed TUI. v0.1.5 recording of runtime v0.1.4; one Kimi Code response, no tool calls.', source: 'https://github.com/pym96/Pan-agent/releases/tag/v0.1.5', kind: 'LIVE TUI / VERSIONED RECORDING', alt: 'Pan Agent streaming a formatted bilingual Markdown response in its terminal interface' },
   'Go2-Adaptive-LIO': { image: 'go2-lio.webp', video: 'go2-lio.mp4', caption: 'Quadruped simulation and mapping, from the repository demonstration.', source: 'https://github.com/pym96/Go2-Adaptive-LIO', kind: 'SIMULATION DEMO', alt: 'Go2 simulation and LiDAR mapping demonstration' },
   'Unitree-Go2-Adaptive-RL': { image: 'go2-rl.webp', video: 'go2-rl.mp4', caption: 'Go2 control demonstration from the project README.', source: 'https://github.com/pym96/Unitree-Go2-Adaptive-RL', kind: 'CONTROL DEMO', alt: 'Unitree Go2 reinforcement-learning control demonstration' },
   'Warehouse-Omni-Navigation': { image: 'warehouse.webp', caption: 'The warehouse simulation environment shown in the repository.', source: 'https://github.com/pym96/Warehouse-Omni-Navigation', kind: 'SIMULATION CAPTURE', alt: 'Warehouse simulation with an omnidirectional robot' },
@@ -22,7 +22,6 @@ const chineseVisuals: Record<string, Pick<Visual, 'kind' | 'caption' | 'alt'>> =
   cc_geometry: { kind: 'C++ / 程序输出', caption: '在本地编译运行 rotation_cube.cc 得到的终端输出，已为网页预览居中排版。', alt: '各面由不同字符组成的旋转立方体' },
   MA_training: { kind: '团队培训 / C++ 参考', caption: '团队学习用的 C++ 编码规范，保留原作者 void_ccc 的署名。点击查看原图。', alt: '带注释的 C++ 源文件与头文件，展示命名、头文件引用与接口规范' },
   'math-animation': { kind: 'Manim / 视频教程', caption: '我发布的多段贝塞尔曲线与自动驾驶路径生成教程。这里是完整视频，哔哩哔哩提供更高清的版本。', alt: '分段贝塞尔曲线的控制点和连续性约束' },
-  'Pan-agent': { kind: '终端界面 / 版本录屏', caption: '终端实时显示 Markdown。v0.1.5 发布的录屏使用 v0.1.4 运行时，展示了一次 Kimi Code 回复，未调用工具。', alt: 'Pan Agent 在终端逐步显示双语 Markdown 回复' },
   'Go2-Adaptive-LIO': { kind: '仿真演示', caption: '项目仓库中的四足机器人仿真与建图演示。', alt: 'Go2 仿真与激光雷达建图' },
   'Unitree-Go2-Adaptive-RL': { kind: '控制演示', caption: '项目 README 中的 Go2 运动控制演示。', alt: '强化学习控制下的宇树 Go2' },
   'Warehouse-Omni-Navigation': { kind: '仿真截图', caption: '项目仓库中的仓库仿真环境。', alt: '全向机器人在模拟仓库中的场景' },
@@ -44,6 +43,7 @@ export default function ProjectVisual({ id }: { id: string }) {
     observer.observe(node);
     return () => { observer.disconnect(); node.pause(); };
   }, [id]);
+  if (id === 'Pan-agent') return <PanWalkthrough video={video} zh={zh} />;
   const visual = zh && visuals[id] ? { ...visuals[id], ...chineseVisuals[id] } : visuals[id];
   if (visual) return <figure className="project-visual">
     <div className="visual-label"><span>{visual.kind}</span><span>{visual.video ? (zh ? '播放演示 ↓' : 'PLAY TO EXPLORE ↓') : (zh ? '查看 ↗' : 'VIEW ↗')}</span></div>

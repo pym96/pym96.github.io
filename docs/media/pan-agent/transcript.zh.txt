@@ -1,0 +1,34 @@
+Pan Agent — 执行一次，随时回放
+44 秒 · 英文画面 · 无声演示
+
+00:00  提出任务
+Pan Agent 是一款终端编程智能体。用户在离线演示中提出任务：“创建 hello.js，运行它，再读回文件内容。”
+演示使用预设的模型回复，在准备好的工作区中调用真实的本地工具。动画对终端输出做了简化。
+
+00:05  写入文件
+终端顶部显示文件名 hello.js。写入工具将下面这行 JavaScript 写入文件：
+console.log("PAN_DEMO_OK");
+
+00:10  确认命令
+橙色文字显示即将执行的 Shell 命令 node hello.js。本次演示在主机上运行命令。
+用户核对命令后，将选项从 Deny（拒绝）切换到 Allow once（仅允许一次），然后按回车。
+
+00:16  检查输出
+Node 输出 PAN_DEMO_OK，旁边出现绿色对勾。随后 Pan 从磁盘读回 hello.js。
+
+00:22  回放记录
+在 Pan 中输入 :runs 找到已保存的运行 ID，再用它替换 :replay RUN_ID 中的 RUN_ID。
+界面按顺序显示 write、bash、read 三个已记录的工具事件。回放不会再次调用模型或工具。
+
+00:29  截图提问
+这里切换到源码版的独立示例。用户选择一张名为 Agent Shot.png 的合成截图，输入“Read this”。
+按回车检查文件路径，按 Tab 授权一次本地读取，再按回车将包含元数据的 PNG 原图发送给 Kimi Code。
+本轮不使用聊天历史或工具。Pan 会保存问题和回答。npm 0.1.14 尚未包含截图功能。
+
+00:38  离线体验
+在装有 npm 和 Node.js 22.19.0 或更高版本的交互式终端中运行：
+npm install -g pan-agent
+pan-agent demo
+
+离线演示无需 API 密钥。各平台运行要求请参阅项目仓库。
+https://github.com/pym96/Pan-agent

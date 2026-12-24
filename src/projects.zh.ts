@@ -6,10 +6,10 @@ type Translation = Partial<Pick<(typeof projects)[number],
 export const chineseProjects: Record<string, Translation> = {
   'Pan-agent': {
     kind: '终端智能体',
-    description: 'Pan Agent 可以读写项目文件，经你批准后运行 Shell 命令，并保存执行记录供回放。原生沙箱限定了操作范围，编程时还可以直接引用公开文档的内容。',
-    tags: 'TypeScript · 原生沙箱 · 审批与回放',
+    description: 'Pan Agent 在终端里编辑文件，运行 Shell 命令前会请你确认。回放时可以逐步检查执行记录，无需再次调用工具。截图提问有独立的授权流程，你可以把包含元数据的 PNG 原图发给 Kimi Code，也可以在本机做 OCR，只把识别出的文字发给 DeepSeek。',
+    tags: 'TypeScript · 工具授权 · 会话回放 · 本机 OCR',
     linkLabel: '查看源码', secondaryLabel: '从 npm 安装',
-    note: 'npm 版本为 0.1.11。运行 pan-agent configure 开始配置，或直接体验无需 API 密钥的离线演示。上方视频随 v0.1.5 发布，录制的是 v0.1.4，当时还没有现在的沙箱和文档读取功能。',
+    note: '运行 pan-agent demo 即可离线体验，无需 API 密钥。使用截图时，先核对路径，再授权一次本地读取，最后确认发送内容。每次截图提问都不带聊天历史，也不调用工具。Pan 会存档问题和回答。PR #268 通过了 423 项 TypeScript 测试、31 项 pytest 测试，以及 macOS 和 Linux 的 CI 检查。',
   },
   'pi-agent-platform': {
     kind: '实验性服务',
