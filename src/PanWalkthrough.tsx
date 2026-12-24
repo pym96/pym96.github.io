@@ -59,6 +59,11 @@ export default function PanWalkthrough({ video, zh, featured = false }: {
     setTutorial(next);
   }
 
+  function syncChapter() {
+    const time = video.current?.currentTime ?? 0;
+    setActive(Math.max(0, chapters.filter(({ start }) => start <= time).length - 1));
+  }
+
   function jumpTo(seconds: number) {
     const player = video.current;
     if (!player) return;
@@ -77,10 +82,7 @@ export default function PanWalkthrough({ video, zh, featured = false }: {
     </div>}
     <video ref={video} controls muted playsInline preload="metadata" width="1920" height="1080"
       poster={path + 'cover.jpg'} src={src} aria-label={title} aria-describedby="pan-description"
-      onTimeUpdate={event => {
-        const time = event.currentTarget.currentTime;
-        setActive(Math.max(0, chapters.filter(({ start }) => start <= time).length - 1));
-      }}>
+      onSeeking={syncChapter} onTimeUpdate={syncChapter}>
       <a href={src}>{zh ? '打开视频' : 'Open video'}</a>
     </video>
     {!tutorial && <div className="pan-summary">
