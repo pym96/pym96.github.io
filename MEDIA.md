@@ -58,3 +58,9 @@ The Pi Agent Platform diagram summarizes its documented workflow. The skills sec
 - The owner's Pan-Agent-Homepage-20261224 handoff supplies the five original files under `public/media/pan-agent/`. The MP4, cover, English transcript, on-screen poster and print PDF match the delivery checksums. The Chinese transcript is a translation for this site.
 - The silent 44-second illustration uses scripted model replies and real local tools in its offline task. The separate screenshot example at 00:29 targets [the merged revision](https://github.com/pym96/Pan-agent/pull/268), not npm 0.1.14. The timings and controls follow the delivered HTML player. The new video replaces the historical Markdown clip on the project card.
 - [Test results](https://github.com/pym96/Pan-agent/issues/266#issuecomment-8028793069) and [hosted CI](https://github.com/pym96/Pan-agent/actions/runs/51557316271) refer to the source change. The video illustrates the interaction and does not document live provider calls.
+
+## December 24 · Pan Agent SQLite recovery
+
+- The 67-second silent film “Where are the other six?”, poster and English transcript in `public/media/pan-agent/recovery/` come from the owner's Pan-Agent-Recovery-20261224 handoff. The Chinese transcript and chapter labels are translations. Chapter times follow the supplied chapters.json.
+- The film combines animation with excerpts from [one Pan v0.1.0 run](https://github.com/pym96/Pan-agent/blob/e2dc3756def497df9c182824188444be20fe125e/docs/evidence/tui-release56/HARBOR-COMPLETED.md) using Kimi Code k3-256k and external Docker tools. All seven checks refer to [db-wal-recovery by Xiangning Lin](https://github.com/harbor-framework/terminal-bench-2/tree/main/db-wal-recovery) (Apache-2.0). The film is edited for time.
+- Quick Start retains the original 44-second hello.js demo and its own chapter markers.

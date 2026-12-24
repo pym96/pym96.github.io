@@ -303,7 +303,27 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   .post-row p { font-size: 17px; }
 }
 
-.pan-walkthrough video { aspect-ratio: 16 / 9; background: #101c21; }
+.pan-walkthrough { container-type: inline-size; }
+.pan-walkthrough video { aspect-ratio: 16 / 9; background: #08161b; }
+.pan-selector { align-items: center; padding-block: 8px; gap: 0 14px; }
+.pan-selector [role=group] { display: flex; gap: 18px; }
+.pan-selector button {
+  padding-block: 10px;
+  font: 500 16px/1.4 var(--sans);
+  border-bottom: 2px solid transparent;
+}
+.pan-selector button:is(:hover,[aria-pressed=true]) { color: #263121; border-color: #506a3e; }
+.pan-walkthrough .pan-summary {
+  display: grid;
+  padding: 14px 20px;
+  margin: 0;
+  background: var(--surface-muted);
+  color: #30382c;
+  font: 16px/1.5 var(--sans);
+}
+/* Reserve enough space for the longest caption so chapter buttons stay put. */
+.pan-summary span { grid-area: 1 / 1; }
+.pan-summary [aria-hidden=true] { visibility: hidden; }
 .pan-chapters {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -321,11 +341,19 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .pan-chapters button:is(:hover, [aria-current]) { border-color: #506a3e; color: #273321; }
 .pan-chapters button[aria-current] { font-weight: 600; }
 .pan-resources { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; }
-@media (max-width: 830px) {
+:where(.pan-summary) + .pan-chapters { grid-template-columns: repeat(6, 1fr); }
+@container (max-width: 770px) {
   .pan-chapters { grid-template-columns: repeat(4, 1fr); }
 }
-@media (max-width: 490px) {
+@container (max-width: 540px) {
+  /* Keep native playback controls below the terminal text. */
+  .pan-walkthrough video:not(:fullscreen) { height: calc(56.25cqw + 62px); object-position: top; }
   .pan-chapters { grid-template-columns: repeat(3, 1fr); padding-inline: 12px; gap: 0 8px; }
   .pan-chapters button { font-size: 14px; }
-  .pan-walkthrough figcaption { padding-inline: 12px; }
+  .pan-walkthrough figcaption, .pan-walkthrough .pan-summary { padding-inline: 12px; }
+}
+@container (max-width: 340px) {
+  .pan-chapters { grid-template-columns: repeat(2, 1fr); }
+  .pan-selector button { font-size: 15px; }
+  .pan-selector { row-gap: 6px; }
 }

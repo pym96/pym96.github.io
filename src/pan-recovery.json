@@ -1,0 +1,79 @@
+[
+  {
+    "start": 0,
+    "title": "The missing six",
+    "summary": "The task describes five base rows. SQLite should return eleven.",
+    "titleZh": "少了六条",
+    "summaryZh": "任务给出了 5 条基础记录，SQLite 应该能读出 11 条。"
+  },
+  {
+    "start": 5,
+    "title": "The request",
+    "summary": "The request asks Pan to fix the log and export every row to JSON.",
+    "titleZh": "任务要求",
+    "summaryZh": "修复预写日志，把所有记录导出为 JSON。"
+  },
+  {
+    "start": 10,
+    "title": "Exit 127",
+    "summary": "Exit 127. Pan keeps the directory listing, including main.db-wal.",
+    "titleZh": "退出码 127",
+    "summaryZh": "命令返回 127，Pan 保留了已输出的目录列表，里面有 main.db-wal。"
+  },
+  {
+    "start": 17,
+    "title": "A second file",
+    "summary": "The write-ahead log can contain changes that have yet to reach the database.",
+    "titleZh": "第二个文件",
+    "summaryZh": "写入预写日志（WAL）的变更，可能还没写入数据库主文件。"
+  },
+  {
+    "start": 23,
+    "title": "A repeating byte",
+    "summary": "Pan inspects the log in hex. The byte 0x42 repeats.",
+    "titleZh": "重复字节",
+    "summaryZh": "Pan 以十六进制查看日志，发现 0x42 反复出现。"
+  },
+  {
+    "start": 29,
+    "title": "Protect the originals",
+    "summary": "Pan makes a backup of each file before decoding the log.",
+    "titleZh": "备份原件",
+    "summaryZh": "Pan 先备份数据库和日志，再解码日志。"
+  },
+  {
+    "start": 35,
+    "title": "Four frames",
+    "summary": "The header now matches a SQLite WAL. Four complete frames fit.",
+    "titleZh": "四个帧",
+    "summaryZh": "文件头符合 SQLite WAL 格式，日志中有四个完整帧。"
+  },
+  {
+    "start": 41,
+    "title": "The query",
+    "summary": "SQLite returns 11 rows, including apple (150) and banana (250).",
+    "titleZh": "读取记录",
+    "summaryZh": "SQLite 读出了全部 11 条记录，包括 apple（150）和 banana（250）。"
+  },
+  {
+    "start": 48,
+    "title": "The export",
+    "summary": "Pan writes recovered.json in ID order. The file is 472 bytes.",
+    "titleZh": "导出 JSON",
+    "summaryZh": "Pan 按 ID 排序，写出 472 字节的 recovered.json。"
+  },
+  {
+    "start": 54,
+    "title": "Independent checks",
+    "summary": "After Pan stops, the original Harbor verifier passes all seven checks.",
+    "titleZh": "独立验证",
+    "summaryZh": "Pan 停止运行后，Harbor 独立执行了 7 项检查，全部通过。"
+  },
+  {
+    "start": 62,
+    "title": "One recorded run",
+    "summary": "One recorded run with Pan v0.1.0, Kimi Code and external Docker tools.",
+    "titleZh": "运行环境",
+    "summaryZh": "本次运行使用 Pan v0.1.0、Kimi Code 和外部 Docker 工具。"
+  }
+]

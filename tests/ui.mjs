@@ -22,7 +22,16 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
  await english.click();
  assert.equal(await page.locator('.category').first().evaluate(e=>getComputedStyle(e).borderRadius),'0px','homepage keeps original unboxed entries');
  const bounds=await page.locator('.size-control').boundingBox();assert.ok(bounds.x>=0 && bounds.x+bounds.width<=width,`${width}: toolbar clipped`);
+ const feature=page.locator('.pan-feature');
+ const demo=await feature.boundingBox();
+ assert.ok(demo.y+demo.height<=Math.min(height,bounds.y),`${width}: demo hidden or overlaps controls`);
  const cards=await page.locator('.category').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom};}));
+ for(const c of cards)assert.ok(c.right<=demo.x || demo.x+demo.width<=c.x || c.bottom<=demo.y || demo.y+demo.height<=c.y,`${width}: demo overlaps card`);
+ assert.equal(await page.locator('video').count(),0);
+ await feature.click();
+ await page.waitForFunction(()=>document.querySelector('.pan-dialog video')?.currentTime>0);
+ await page.keyboard.press('Escape');
+ await page.locator('.pan-dialog').waitFor({state:'detached'});
  for(const c of cards) assert.ok(c.right<=bounds.x || bounds.x+bounds.width<=c.x || c.bottom<=bounds.y, `${width}: controls overlap card`);
  for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){const a=cards[i],b=cards[j];assert.ok(a.right<=b.x||b.right<=a.x||a.bottom<=b.y||b.bottom<=a.y,`${width}: categories overlap`);}
  await page.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await page.locator('dialog').evaluate(e=>e.open),true);
@@ -104,6 +113,20 @@ const after=await frame.evaluate(()=>window.__demo.state.hole);assert.notDeepEqu
 await page.getByRole('button',{name:'Move black hole',exact:true}).click();
 await page.locator('.category-0').click();await page.waitForSelector('.collection');assert.equal(await page.locator('.work-entry').count(),11);
 const video=page.locator('video').first();await video.evaluate(v=>{v.muted=true;return v.play()});await page.waitForTimeout(250);assert.ok(await video.evaluate(v=>v.currentTime>0),'video playback');
+const pan=page.locator('.pan-walkthrough');
+assert.equal(await video.evaluate(v=>v.duration),67);
+assert.equal(await pan.locator('.pan-chapters button').count(),11);
+await pan.getByText('01:02',{exact:true}).click();
+await page.waitForFunction(()=>document.querySelector('.pan-summary [aria-hidden=false]')?.textContent.includes('Kimi Code'));
+await pan.getByText('Quick Start',{exact:true}).click();
+await page.waitForFunction(()=>document.querySelector('.pan-walkthrough video')?.duration===44);
+assert.equal(await video.evaluate(v=>v.currentTime),0);
+assert.equal(await pan.locator('.pan-chapters button').count(),7);
+await pan.getByText('00:29',{exact:true}).click();
+await page.waitForFunction(()=>document.querySelector('.pan-chapters [aria-current]')?.textContent.includes('PNG input'));
+await pan.getByText('SQLite recovery',{exact:true}).click();
+await page.waitForFunction(()=>document.querySelector('.pan-walkthrough video')?.duration===67);
+assert.equal(await video.evaluate(v=>v.currentTime),0);
 await page.getByRole('button',{name:'Academic Work',exact:true}).click();
 await page.getByRole('button',{name:'Academic Work',exact:true}).focus();await page.keyboard.press('Tab');await page.keyboard.press('Enter');
 assert.ok(await page.locator('.collection-heading h1').innerText().then(s=>s.includes('My Skills')),'category keyboard navigation');

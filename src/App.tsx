@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useChinese } from './language';
 import { Blog, WorkList, entryLabel } from './Collections';
+import { PanFeature } from './PanWalkthrough';
 
 type Category = { id: string; number: string; title: string; description: string; zh: { title: string; description: string } };
 const categories: Category[] = [
@@ -205,6 +206,7 @@ export default function Home() {
         <div className="category-content"><div className="category-meta"><span className="category-number">{category.number}</span><span className="category-arrow">↗</span></div>
         <h2 aria-label={copy(category).title}><span aria-hidden="true">{copy(category).title.split(' ').map((word, wi) => <span className="gravity-word" key={wi}>{[...word].map((letter, i) => <span className="gravity-letter" key={i}>{letter}</span>)}{' '}</span>)}</span></h2><p>{copy(category).description}</p><span className="category-enter">[ {entryLabel(category.id, zh)} ]</span></div>
       </button>)}</div>
+      {phase === 'home' && <PanFeature zh={zh} />}
       <div className="size-control" aria-label={zh ? '黑洞大小' : 'Black hole size'}><button className="move-toggle" aria-label={zh ? '拖动黑洞' : 'Move black hole'} aria-pressed={moveEnabled} disabled={!ready || phase !== 'home'} onClick={toggleMovement}>{moveEnabled ? (zh ? '拖动已开启' : 'MOVE ON · DRAG') : (zh ? '开启拖动' : 'MOVE OFF')}</button><span>{zh ? '滚轮缩放' : 'SCROLL TO RESIZE'}</span><button aria-label={zh ? '缩小黑洞' : 'Shrink black hole'} disabled={!ready || phase !== 'home'} onClick={() => scene('resize', 100)}>−</button><button aria-label={zh ? '重置黑洞大小' : 'Reset black hole size'} disabled={!ready || phase !== 'home'} onClick={() => scene('reset-size')}>{zh ? '重置' : 'RESET'}</button><button aria-label={zh ? '放大黑洞' : 'Enlarge black hole'} disabled={!ready || phase !== 'home'} onClick={() => scene('resize', -100)}>+</button></div>
       <div className="center-reticle" aria-hidden="true">+<span>+</span></div>
       <p className="enter-status" role="status">{phase === 'entering' ? `${zh ? '正在进入' : 'ENTERING'} / ${selected && copy(selected).title}` : ''}</p>

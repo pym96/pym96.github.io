@@ -1,0 +1,35 @@
+Pan Agent • Where are the other six?
+67 seconds • Silent • English
+
+00:00  The missing six
+Five green layers represent the base rows named in the task. Six orange slots are empty. SQLite should return 11 rows. Where are the other six?
+
+00:05  The request
+The recorded request asks Pan to fix the write-ahead log, extract all data including the changes in the log, and create /app/recovered.json.
+
+00:10  Exit 127
+The first inspection runs “ls -la /app/ && file /app/* 2>/dev/null”. It exits with code 127. Pan retains the directory listing. It names main.db and main.db-wal. The trace does not establish the exact cause of the failure.
+
+00:17  A second file
+The database is 8,192 bytes. The write-ahead log (WAL) is 16,512 bytes. Changes can be in the log before they reach the main database.
+
+00:23  A repeating byte
+Pan changes course and looks at a hexadecimal view of the WAL. Whole lines repeat the same byte, 0x42.
+
+00:29  Protect the originals
+Pan backs up both main.db and main.db-wal before decoding the log. The recorded operation uses XOR with 0x42.
+
+00:35  Four frames
+The tool reports a SQLite WAL header with magic 377f0682. Four complete frames fit, with zero bytes left over. The diagram counts frames, which are separate from rows.
+
+00:41  The query
+SQLite reads all 11 rows. The first two results are ID 1, apple, value 150 and ID 2, banana, value 250.
+
+00:48  The export
+Pan writes the rows in ID order to /app/recovered.json. Its size is 472 bytes. The last row has ID 11, name mango and value 1100.
+
+00:54  Independent checks
+Pan stops. Harbor checks the retained container. The original tests cover file existence, valid JSON, structure, sorting, completeness, unique IDs and WAL recovery. All seven pass. Harbor returns reward 1.
+
+01:02  One recorded run
+The eleven slots are now filled. This was one recorded run of db-wal-recovery, a Terminal-Bench task by Xiangning Lin. Pan v0.1.0 ran with Kimi Code k3-256k and external Docker tools.
