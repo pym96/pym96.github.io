@@ -306,13 +306,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .pan-walkthrough { container-type: inline-size; }
 .pan-walkthrough video { aspect-ratio: 16 / 9; background: #08161b; }
 .pan-selector { align-items: center; padding-block: 8px; gap: 0 14px; }
-.pan-selector [role=group] { display: flex; gap: 18px; }
+.pan-selector [role=group] { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .pan-selector button {
   padding-block: 10px;
   font: 500 16px/1.4 var(--sans);
   border-bottom: 2px solid transparent;
 }
-.pan-selector button:is(:hover,[aria-pressed=true]) { color: #263121; border-color: #506a3e; }
+.pan-selector button:hover { color: #263121; }
+.pan-selector button[aria-pressed=true] { color: #263121; border-color: #506a3e; }
 .pan-walkthrough .pan-summary {
   display: grid;
   padding: 14px 20px;
@@ -331,6 +332,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
   padding: 8px 20px 0;
 }
 .pan-chapters button {
+  display: flex;
+  flex-direction: column;
   text-align: left;
   padding: 8px 0;
   font: 15px/1.5 var(--sans);
@@ -341,11 +344,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .pan-chapters button:is(:hover, [aria-current]) { border-color: #506a3e; color: #273321; }
 .pan-chapters button[aria-current] { font-weight: 600; }
 .pan-resources { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; }
-:where(.pan-summary) + .pan-chapters { grid-template-columns: repeat(6, 1fr); }
+:where([data-demo=recovery]) .pan-chapters { grid-template-columns: repeat(6, 1fr); }
 @container (max-width: 770px) {
   .pan-chapters { grid-template-columns: repeat(4, 1fr); }
 }
 @container (max-width: 540px) {
+  .pan-selector [role=group] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+  .pan-selector button { text-wrap: balance; }
+  .pan-selector { row-gap: 6px; }
   /* Keep native playback controls below the terminal text. */
   .pan-walkthrough video:not(:fullscreen) { height: calc(56.25cqw + 62px); object-position: top; }
   .pan-chapters { grid-template-columns: repeat(3, 1fr); padding-inline: 12px; gap: 0 8px; }
@@ -355,5 +361,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 @container (max-width: 340px) {
   .pan-chapters { grid-template-columns: repeat(2, 1fr); }
   .pan-selector button { font-size: 15px; }
-  .pan-selector { row-gap: 6px; }
+  .pan-selector:lang(zh-CN) [role=group] { gap: 4px; }
+  .pan-selector:lang(zh-CN) button { font-size: 14px; }
 }

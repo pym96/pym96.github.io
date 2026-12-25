@@ -1,0 +1,44 @@
+Pan Agent • How did $42 become $84?
+Silent film • Synthetic SQLite exercise • Source build e2dc375
+
+00:00 · One event
+A simulated $42 webhook arrives twice. Why does the SQLite ledger show $84?
+
+00:05 · The screenshot
+The synthetic screenshot shows merchant orbit and two deliveries of evt_7042. The original arrives at 14:07:03 UTC. At 14:07:11 the provider retries. Both rows show $42.00. The report expects $42.00 and records $84.00.
+
+00:09 · Ask about the PNG
+The driver loads the PNG and submits it to Kimi Code through Pan. The one-turn question has no tools or history. Pan identifies two $42 debits for orbit and event evt_7042 and explains why $84 differs from $42. The terminal excerpts condense the elapsed time.
+
+00:17 · The second task
+The PNG question ends. A keyboard driver types a separate prompt with the incident details. It asks Pan to diagnose the duplicate, reproduce it, change only ledger.mjs and verify using Node. Pan runs tools inside the native macOS sandbox with network access disabled. Kimi Code runs remotely.
+
+00:23 · The duplicate
+The original SQLite function creates a table and inserts a row on every call. Each row is a debit. Replaying the same event adds another $42. The independent baseline reproduces the $84 total.
+
+00:28 · The interruption
+Two shell calls fail. The sandbox denies a temporary file write and a Node process aborts. The provider connection then fails. Pan reports a partial response and asks the operator to check prior effects. No application code changed.
+
+00:34 · Clean restart
+The driver opens a clean workspace and submits another task. It limits Pan to file operations and assigns testing to a separate checker. Pan reads README.md and ledger.mjs, then writes ledger.mjs. The three successful tools do not establish that the change works.
+
+00:41 · The unique index
+Pan adds a unique SQLite index on merchant and event_id. With $42 already on file, an identical delivery should succeed without another debit. A change of one cent should throw and leave the original row intact.
+
+00:48 · The missed race
+The initial eight checks pass on Pan’s first edit. A separate two-process test starts with a database whose index already exists. Two calls try to insert the same event. SQLite stores one debit, but one caller gets an error. The code expects a constraint prefix while Node reports ERR_SQLITE_ERROR.
+
+00:56 · Report the error
+The driver starts another task with the observed symptom and error code 2067. The independent test code stays outside the workspace. Pan reads both files, edits ledger.mjs and reads it again. Its response explains that the previous check only looked for a string prefix.
+
+01:03 · Check the code
+The low byte of 2067 is 19, the SQLite constraint code. Pan’s revised guard accepts this code and reaches the existing check of the saved amount. The independent retest finds, in five trials, both identical calls successful and one target debit of $42. A separate setup row stays intact.
+
+01:09 · Eight processes
+The independent test starts eight Node processes. Each submits the same event over a separate SQLite connection while a write lock delays the inserts. All eight calls succeed in both runs. The original saves eight debits totaling $336. The revised code saves one debit of $42. The animated paths illustrate the test setup, without implying exact timing.
+
+01:17 · Independent checks
+Two of eight checks pass before the change. All eight pass afterward. They cover the retry, a process restart, existing rows, conflicting amounts, separate merchants, distinct events, eight identical concurrent deliveries and eight mixed concurrent deliveries. Pan did not see these tests.
+
+01:24 · One debit
+For the original two deliveries of orbit / evt_7042 the new ledger stores one $42 debit. The film covers a synthetic task on Pan Agent source build e2dc375 with Kimi Code. No payment service or real money was involved.

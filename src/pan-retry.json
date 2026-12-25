@@ -1,0 +1,100 @@
+[
+  {
+    "start": 0,
+    "title": "One event",
+    "summary": "A simulated $42 webhook arrives twice. Why does the SQLite ledger show $84?",
+    "titleZh": "同一事件",
+    "summaryZh": "同一条 42 美元的模拟付款通知送达两次。账本怎么记了 84 美元？"
+  },
+  {
+    "start": 5,
+    "title": "The screenshot",
+    "summary": "The two deliveries are eight seconds apart. Both show the same merchant, event ID and amount.",
+    "titleZh": "查看截图",
+    "summaryZh": "两次投递相隔 8 秒，商户、事件 ID 和金额完全相同。"
+  },
+  {
+    "start": 9,
+    "title": "Ask about the PNG",
+    "summary": "Pan sends the PNG to Kimi Code in a single question. The reply identifies a duplicate debit.",
+    "titleZh": "截图提问",
+    "summaryZh": "Pan 把 PNG 原图发给 Kimi Code。单轮问答指出了重复扣款。"
+  },
+  {
+    "start": 17,
+    "title": "The second task",
+    "summary": "A keyboard script passes the finding into a new coding task. Pan gets the ledger and the rules.",
+    "titleZh": "新建任务",
+    "summaryZh": "外部脚本把发现转交给新建的编程任务，提供账本和修改要求。"
+  },
+  {
+    "start": 23,
+    "title": "The duplicate",
+    "summary": "The original function inserts one row on every call. Nothing checks for a prior delivery.",
+    "titleZh": "重复入账",
+    "summaryZh": "原函数每次调用都会插入一行，从不检查这个事件是否已入账。"
+  },
+  {
+    "start": 28,
+    "title": "The interruption",
+    "summary": "A write fails and Node aborts. A model connection error ends the attempt before any code change.",
+    "titleZh": "运行中断",
+    "summaryZh": "写入失败，Node 中止，随后模型连接中断。此时应用代码还未改变。"
+  },
+  {
+    "start": 34,
+    "title": "Clean restart",
+    "summary": "The driver restarts Pan on a clean copy and asks for file tools only. Pan reads twice and writes ledger.mjs.",
+    "titleZh": "重新开始",
+    "summaryZh": "外部脚本在干净副本上重启 Pan，限定只用文件工具。Pan 读两份文件后写回 ledger.mjs。"
+  },
+  {
+    "start": 41,
+    "title": "The unique index",
+    "summary": "Pan pairs the merchant and event ID in a unique index. A retry must match the original amount.",
+    "titleZh": "唯一索引",
+    "summaryZh": "Pan 为商户和事件 ID 建立联合唯一索引。重试时金额必须与原记录一致。"
+  },
+  {
+    "start": 48,
+    "title": "The missed race",
+    "summary": "The first edit passes eight checks. In a separate test, two calls save a single debit but one caller gets an error.",
+    "titleZh": "并发漏洞",
+    "summaryZh": "第一版通过了 8 项检查。额外的双进程测试只记了一笔，但一个调用方收到错误。"
+  },
+  {
+    "start": 56,
+    "title": "Report the error",
+    "summary": "The driver reports the failing caller and the exact SQLite error. Pan edits ledger.mjs and reads it back.",
+    "titleZh": "反馈错误",
+    "summaryZh": "外部脚本转告报错的调用和 SQLite 的具体错误。Pan 修改并回读 ledger.mjs。"
+  },
+  {
+    "start": 63,
+    "title": "Check the code",
+    "summary": "Pan recognizes SQLite’s numeric constraint code. In the retest both calls succeed and the event has one $42 row.",
+    "titleZh": "识别错误码",
+    "summaryZh": "Pan 增加对数字错误码的判断。复测中两次调用都成功，只记了一笔 42 美元。"
+  },
+  {
+    "start": 69,
+    "title": "Eight processes",
+    "summary": "Eight processes submit the same event. The original stores eight rows. The revised code stores one. All eight calls succeed.",
+    "titleZh": "八个进程",
+    "summaryZh": "八个进程提交同一事件，原来记八笔，修复后只记一笔，八次调用都成功。"
+  },
+  {
+    "start": 77,
+    "title": "Independent checks",
+    "summary": "An independent suite tests both versions, including restarts, existing ledgers, conflicts and mixed concurrent deliveries.",
+    "titleZh": "独立测试",
+    "summaryZh": "独立测试覆盖重启、已有账本、金额冲突与混合并发投递等场景。"
+  },
+  {
+    "start": 84,
+    "title": "One debit",
+    "summary": "Two deliveries, one $42 debit. This is one synthetic SQLite exercise on Pan source build e2dc375.",
+    "titleZh": "只记一笔",
+    "summaryZh": "同一事件送达两次，只记一笔 42 美元。这次合成实验使用 Pan 源码版 e2dc375。"
+  }
+]

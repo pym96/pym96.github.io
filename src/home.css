@@ -155,5 +155,8 @@ html[lang=zh-CN] .universe:not(.phase-collection) .size-control { font-size: 11p
   background: var(--paper);
   font: 600 16px/1.4 var(--sans);
 }
-.pan-dialog-bar button { padding-block: 10px; font: 13px var(--mono); }
+.pan-dialog-bar button { padding-block: 10px; font: 13px var(--mono); white-space: nowrap; }
+@media (max-width: 360px) {
+  .pan-dialog-bar { font-size: 14px; padding-inline: 10px; }
+}
 .pan-dialog .pan-walkthrough { margin: 0; border: none; border-radius: 0; }
