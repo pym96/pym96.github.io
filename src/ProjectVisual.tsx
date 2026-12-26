@@ -1,4 +1,4 @@
-import BviPoster from './BviPoster';
+import BviShowcase from './BviShowcase';
 import PanWalkthrough from './PanWalkthrough';
 import { useChinese } from './language';
 import { useEffect, useRef } from 'react';
@@ -42,7 +42,7 @@ export default function ProjectVisual({ id }: { id: string }) {
     observer.observe(node);
     return () => { observer.disconnect(); node.pause(); };
   }, [id]);
-  if (id === 'bvi') return <BviPoster zh={zh} />;
+  if (id === 'bvi') return <BviShowcase zh={zh} />;
   if (id === 'Pan-agent') return <PanWalkthrough video={video} zh={zh} />;
   const visual = zh && visuals[id] ? { ...visuals[id], ...chineseVisuals[id] } : visuals[id];
   if (visual) return <figure className="project-visual">

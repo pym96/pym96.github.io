@@ -1,6 +1,6 @@
 # Project visual sources
 
-Project previews use existing public project material. Local copies are resized or transcoded for delivery, without adding results or changing the depicted behavior. Videos are click-to-play; posters are extracted frames. Original project rights and credits remain with their authors.
+Project previews use existing public project material. Local copies are resized or transcoded for delivery, without adding results or changing the depicted behavior. Most videos start on request. The silent BVI highlight plays in view unless reduced motion is enabled. Original project rights and credits remain with their authors.
 
 | Local media | Source |
 | --- | --- |
@@ -13,7 +13,7 @@ Project previews use existing public project material. Local copies are resized 
 | matrix | Screenshot rendered from https://github.com/pym96/matrix (`index.html`, `matrix.js`, `IMG_0992.JPG`) |
 | horizon | Screenshot of this site's renderer, adapted from SiddDevZ/horizon (MIT; license retained) |
 
-The Pi Agent Platform diagram summarizes its documented workflow. The skills section uses readable prose and links to design reasoning and regression practices; it does not use a generated diagram. BVI has a private-materials placeholder; it does not depict unpublished results.
+The Pi Agent Platform diagram summarizes its documented workflow. The skills section uses readable prose and links to design reasoning and regression practices; it does not use a generated diagram.
 
 ## Mathematical visualization additions
 
@@ -73,6 +73,13 @@ The Pi Agent Platform diagram summarizes its documented workflow. The skills sec
 
 ## December 26 · BVI, AAAI-27 poster v1
 
-- The author’s BVI-AAAI27-Review-01 preview and single-page A0 PDF are unmodified copies from poster run 20261225T110308Z-21c7fc87. The preview links to the supplied PNG. Poster v1 describes the research and remains a draft for print purposes.
+- The author’s BVI-AAAI27-Review-01 preview and single-page A0 PDF are unmodified copies from poster run 20261225T110308Z-21c7fc87. The BVI repository hosts the preview and PDF together. Poster v1 describes the research and remains a draft for print purposes.
 - The comparison uses the original 1600 × 1036 Garden evaluation PNGs from the poster assets. Both show held-out view DSC07988 from independently trained models. CSS exposes the same 420 × 230 region at (300, 180) on each render, matching the brick and ivy inset. The poster’s separate training decomposition shows the magnitude of each RGB residual channel at 3× gain for visibility.
 - The 13-scene mean gives every scene equal weight. At 1× training and 2× rendering before downsampling, the mean VGG-LPIPS for MeshSplatting 4M is 0.329 and for BVI is 0.260. Relative reduction is (0.329 − 0.260) / 0.329 ≈ 20.97%, rounded to 21%. See [Table 1 of the paper](https://arxiv.org/abs/2612.14535). Figure 4 remains linked separately.
+
+## December 26 · BVI Garden films
+
+The [repository poster](https://github.com/pym96/BVI#aaai-27-poster) and the website PDF use the same original. The profile now opens with video. Both silent H.264 files use the five-shot Garden assembly (garden-v4-r2, 1280 × 720 delivery at 30 fps).
+
+- `garden.mp4` is a 16-second edit. The accelerated training replay gives way to a wipe of the final RGB residual magnitude at 3× gain over the combined view. The moving split compares MeshSplatting 4M on the left with BVI on the right at matching camera poses. Both use identical 16:9 framing through the 2.2× push into the brick and ivy detail. The closing shot pulls back to the BVI view. The WebP cover comes from 7.8 seconds.
+- `garden-full.mp4` preserves the original 45 seconds, timings, training steps, labels and camera comparisons. The full film and the original comparison PNGs load only when selected. The 21% result refers to the 13-scene evaluation above, independent of the video crop.
