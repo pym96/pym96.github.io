@@ -1,10 +1,10 @@
+import BviPoster from './BviPoster';
 import PanWalkthrough from './PanWalkthrough';
 import { useChinese } from './language';
 import { useEffect, useRef } from 'react';
 
 type Visual = { image: string; video?: string; imageTarget?: string; caption: string; source: string; kind: string; alt: string };
 const visuals: Record<string, Visual> = {
-  'bvi': { image: 'bvi-comparison.jpg', imageTarget: '/media/bvi-comparison.jpg', caption: 'Held-out views and detail crops from the paper: ground truth, MiLo, MeshSplatting, and BVI. Open the image for the full-resolution comparison.', source: 'https://github.com/pym96/BVI#check-the-paper-numbers-first', kind: 'AAAI 2027 / PAPER RESULTS', alt: 'BVI paper comparison showing novel-view renderings and magnified details across four columns' },
   'MA_Sentry': { image: 'ma-sentry-mapping.webp', video: 'ma-sentry-mapping.mp4', caption: 'Mapping in RViz: the short recording linked in the MA Sentry README.', source: 'https://github.com/pym96/MA_Sentry/tree/final', kind: 'MAPPING / REPOSITORY RECORDING', alt: 'MA Sentry mapping point cloud displayed in RViz' },
   'cc_geometry': { image: 'ascii-cube.webp', video: 'ascii-cube.mp4', caption: 'Actual output from rotation_cube.cc, compiled and run locally. Terminal characters are centered and typeset for this preview.', source: 'https://github.com/pym1900/cc_geometry/blob/main/rotation_cube.cc', kind: 'C++ / EXECUTABLE OUTPUT', alt: 'An ASCII cube rotating in three dimensions, with different characters on each face' },
   'MA_training': { image: 'ma-training.png', imageTarget: '/media/ma-training.png', caption: 'C++ style reference for team learning; original void_ccc credit retained. Click the image to read it at full resolution.', source: 'https://github.com/pym96/MA_training', kind: 'TEAM LEARNING / C++ REFERENCE', alt: 'Annotated C++ source and header examples explaining naming, includes, interfaces, and code conventions' },
@@ -17,7 +17,6 @@ const visuals: Record<string, Visual> = {
   'neurips-2026': { image: 'msr.webp', video: 'msr.mp4', caption: 'Query: “orange cat”. A released MSR-3D scene-query demonstration.', source: 'https://sparklingpumpkin.github.io/MSR-3D/', kind: '3D QUERY DEMO', alt: 'MSR-3D selecting the orange cat in a reconstructed 3D scene' },
 };
 const chineseVisuals: Record<string, Pick<Visual, 'kind' | 'caption' | 'alt'>> = {
-  bvi: { kind: 'AAAI 2027 / 论文结果', caption: '论文中的测试视角与局部放大图。从左到右依次是真实图像、MiLo、MeshSplatting 和 BVI。点击查看原图。', alt: '四列新视角渲染结果与局部放大图' },
   MA_Sentry: { kind: '建图 / 项目录屏', caption: 'MA Sentry 仓库 README 中的 RViz 建图录屏。', alt: 'RViz 中的哨兵机器人建图点云' },
   cc_geometry: { kind: 'C++ / 程序输出', caption: '在本地编译运行 rotation_cube.cc 得到的终端输出，已为网页预览居中排版。', alt: '各面由不同字符组成的旋转立方体' },
   MA_training: { kind: '团队培训 / C++ 参考', caption: '团队学习用的 C++ 编码规范，保留原作者 void_ccc 的署名。点击查看原图。', alt: '带注释的 C++ 源文件与头文件，展示命名、头文件引用与接口规范' },
@@ -43,6 +42,7 @@ export default function ProjectVisual({ id }: { id: string }) {
     observer.observe(node);
     return () => { observer.disconnect(); node.pause(); };
   }, [id]);
+  if (id === 'bvi') return <BviPoster zh={zh} />;
   if (id === 'Pan-agent') return <PanWalkthrough video={video} zh={zh} />;
   const visual = zh && visuals[id] ? { ...visuals[id], ...chineseVisuals[id] } : visuals[id];
   if (visual) return <figure className="project-visual">

@@ -70,7 +70,7 @@ export const chineseProjects: Record<string, Translation> = {
   skills: { title: '我的技能库', linkLabel: '浏览技能库' },
   bvi: {
     kind: 'AAAI 2027 · 已录用',
-    description: '网格决定几何形状和可见性，神经网络根据观察方向预测颜色残差，补回顶点之间的外观细节。在相同渲染尺度下，13 个场景的平均 VGG-LPIPS 由 MeshSplatting 的 0.329 降至 0.260。',
+    description: '网格决定可见性并提供基础颜色。BVI 根据观察方向预测三角形内部的 RGB 残差，再将它叠加到基础图像上。在相同渲染尺度下，13 个场景等权平均的 VGG-LPIPS 从 0.329 降至 0.260。',
     tags: '新视角合成 · 网格渲染', linkLabel: '查看代码', secondaryLabel: '论文与附录',
     note: '第一作者，AAAI 2027 已录用。代码、各场景结果和训练说明均已公开。训练需要 NVIDIA GPU 和 CUDA，仓库不含数据集和训练好的模型权重。',
   },

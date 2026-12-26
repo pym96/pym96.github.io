@@ -184,7 +184,7 @@ export const projects = [
     "title": "BVI",
     "kind": "AAAI 2027 · ACCEPTED",
     "headline": "Beyond Vertex Interpolation: Mesh-Coupled Residual Appearance for Novel View Synthesis",
-    "description": "A mesh supplies geometry and visibility; a view-dependent neural residual restores appearance detail between vertices. Across 13 scenes at matched rendering scales, the released results report mean VGG-LPIPS of 0.260, compared with 0.329 for MeshSplatting.",
+    "description": "The mesh determines visibility and supplies the base color. BVI predicts a view-dependent RGB residual inside each triangle and adds it to the base image. At matched rendering scales, mean VGG-LPIPS fell from 0.329 to 0.260 across 13 equally weighted scenes.",
     "tags": "Novel view synthesis · Mesh-based rendering",
     "id": "bvi",
     "linkLabel": "Explore the code",

@@ -37,6 +37,25 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
  await page.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await page.locator('dialog').evaluate(e=>e.open),true);
  await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').evaluate(e=>e.open),false);
  await page.locator('.category-2').click();assert.ok(parseFloat(await page.locator('.work-entry').first().evaluate(e=>getComputedStyle(e).borderRadius))>=24,'collection keeps Apple panels');assert.equal(await page.locator('.work-entry').count(),2);
+ const poster=page.locator('.bvi-poster');
+ const split=poster.getByRole('slider');
+ assert.equal(await poster.locator('strong').innerText(),'21%');
+ assert.equal(await poster.locator('a[href$=".pdf"]').getAttribute('href'),'/media/bvi/aaai-27-poster-v1.pdf');
+ await split.scrollIntoViewIfNeeded();
+ const sizes=await poster.locator('img').evaluateAll(els=>Promise.all(els.map(async img=>{
+   await img.decode();
+   return [img.naturalWidth,img.naturalHeight];
+ })));
+ assert.deepEqual(sizes,[[990,1400],[1600,1036],[1600,1036]]);
+ await split.press('Home');
+ assert.equal(await split.inputValue(),'0');
+ await split.press('End');
+ assert.equal(await split.inputValue(),'100');
+ await chinese.click();
+ assert.equal(await split.getAttribute('aria-label'),'拖动对比砖墙和叶缘');
+ assert.equal(await split.inputValue(),'100');
+ await checkLayout(page,'Chinese poster');
+ await english.click();
  for(const [name,count] of [['Projects',11],['Blog',null],['Academic Work',2],['My Skills',1]]){
   await page.getByRole('button',{name,exact:true}).click();
   if(name==='Blog'){
