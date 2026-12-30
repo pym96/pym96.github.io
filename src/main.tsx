@@ -4,3 +4,4 @@ import './globals.css';
 createRoot(document.getElementById('root')!).render(<App />);
 
 import './home.css';
+import './eclipse.css';

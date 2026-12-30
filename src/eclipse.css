@@ -1,0 +1,74 @@
+.scene-controls { display: flex; align-items: center; gap: 18px; }
+.universe .scene-controls .motion { min-width: auto; }
+@media (max-width: 700px) {
+  .scene-controls { gap: 5px; }
+  .universe .scene-controls .motion { min-width: 24px; }
+}
+@media (max-width: 380px) {
+  .universe .topbar .profile-nav { gap: 6px; }
+  .topbar .languages button { min-width: 18px; }
+  .topbar .languages button:last-child { margin-left: 2px; }
+  .topbar .languages .english-long { display: none; }
+  .topbar .languages button:last-child::after { content: 'EN'; }
+}
+@media (max-width: 600px) and (max-height: 720px) {
+  .universe:not(.phase-collection) .bottom-bar { position: absolute; bottom: 8px; }
+  .universe:not(.phase-collection) .topbar { top: 5px; }
+}
+@media (max-width: 600px) {
+  .universe:not(.phase-collection) .category::before { inset: -24px -18px; }
+}
+
+html[data-theme=dark], html[data-theme=dark] .universe, html[data-theme=dark] .about-dialog {
+  color-scheme: dark;
+  --paper: #0d0e10;
+  --ink: #f5f1e9;
+  --muted: #b5b5b6;
+  --accent: #f1c987;
+  --surface-inset: #1d1e21;
+  --surface-muted: #242528;
+  --surface-border: #323337;
+  --line: #393a3c;
+  --link: #a7ceff;
+}
+[data-theme=dark] .scene-vignette {
+  background: radial-gradient(ellipse, transparent 20%, #0d0e10e0 85%);
+}
+[data-theme=dark] .universe:not(.phase-collection) .scene-vignette {
+  background: radial-gradient(ellipse, transparent 52%, #0d0e1099 100%);
+}
+[data-theme=dark] .universe:not(.phase-collection) :is(.center-caption, .category)::before {
+  background: radial-gradient(ellipse, #0d0e10fa 25%, #0d0e10e8 54%, transparent 78%);
+}
+[data-theme=dark] .universe:not(.phase-collection) .category { border-color: #74716a; }
+[data-theme=dark] .universe:not(.phase-collection) .category:is(:hover,:focus-visible) { border-color: var(--accent); }
+[data-theme=dark] .universe:not(.phase-collection) .category h2,
+[data-theme=dark] .universe .center-caption strong { color: var(--ink); }
+[data-theme=dark] .universe:not(.phase-collection) :is(.category p, .center-caption p, .category-meta, .center-caption .tiny),
+[data-theme=dark] .universe .topbar :is(.motion, .profile-nav) { color: #cecbc4; }
+[data-theme=dark] .universe:not(.phase-collection) .category-enter { color: var(--accent); }
+[data-theme=dark] .pan-feature { background: var(--paper); color: var(--ink); }
+[data-theme=dark] :is(.pan-feature time, .bottom-bar, .center-reticle) { color: var(--muted); }
+[data-theme=dark] .bottom-bar i { background: var(--accent); }
+
+[data-theme=dark] :is(.about-dialog, .work-entry, .post-list, .pan-dialog) {
+  background: #151619;
+  border-color: var(--surface-border);
+}
+[data-theme=dark] .about-identity pre { background: var(--surface-muted); border-color: var(--line); color: var(--accent); }
+[data-theme=dark] :is(.about-dialog, .pan-dialog)::backdrop { background: #0009; }
+[data-theme=dark] :is(.collection-nav, .collection .back span) { border-color: var(--line); background: transparent; }
+[data-theme=dark] :is(.collection-heading p, .work-index, .work-kind, .work-state, .visual-label, .project-status,
+  .project-visual figcaption, .workflow-steps span, .private-art, .skill-lenses, .about-top, .about-close,
+  .about-dialog p, .about-tags, .about-footer, .post-meta, .post-row time, .post-row > span, .pan-chapters time,
+  .collection .back, .collection-nav button, .filters button, .filters button span, .blog-bar a) { color: var(--muted); }
+[data-theme=dark] :is(.work-entry p, .post-row p, .pan-chapters button, .pan-walkthrough .pan-summary) { color: #ceced1; }
+[data-theme=dark] :is(.work-entry p.project-summary, .workflow-steps strong, .collection-nav button[aria-current],
+  .filters button[aria-pressed=true], .filters button:hover, .blog-bar a:hover, .post-row:hover h2,
+  .post-row:focus-visible h2, .pan-selector button:hover, .pan-selector button[aria-pressed=true],
+  .pan-chapters button:is(:hover,[aria-current])) { color: var(--ink); }
+[data-theme=dark] :is(.work-channels, .about-footer a, .collection-footer, .engineering-reading a,
+  .bvi-showcase figcaption a, .project-visual figcaption a) { color: var(--link); }
+[data-theme=dark] .collection .project-links > a,
+[data-theme=dark] .work-state[data-active=true] { color: var(--accent); border-color: #a18861; }
+[data-theme=dark] :is(.pan-selector button[aria-pressed=true], .pan-chapters button:is(:hover,[aria-current])) { border-color: var(--accent); }

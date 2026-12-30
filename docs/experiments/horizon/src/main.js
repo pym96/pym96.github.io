@@ -16,6 +16,21 @@ const placeAll = () => document.querySelectorAll('.seg').forEach(placeInd);
 
 function boot() {
   if (VIDEO_MODE) document.body.classList.add('rec');
+  if (PORTAL_MODE) {
+    function setPortalTheme(theme, animate) {
+      S.theme = theme === 'dark' ? 'eclipse' : 'paper';
+      applyTheme(true);
+      G.pageDirty = true;
+      H.eclipseTime = animate && !reduced() && !st.paused ? 0 : 1;
+    }
+    // Read once before drawing. Embedded pages from other origins cannot share a theme.
+    try { setPortalTheme(parent.document.documentElement.dataset.theme, false); }
+    catch { setPortalTheme('light', false); }
+    addEventListener('message', ({ origin, source, data }) => {
+      if (origin !== location.origin || source !== parent || data?.type !== 'portfolio-scene') return;
+      if (data.action === 'theme') setPortalTheme(data.theme, data.animate);
+    });
+  }
   if (!initGL(cv)) {
     stage.insertAdjacentHTML('beforeend', '<p class="fallback">This demo needs WebGL 2. Try a current Chrome, Safari or Firefox.</p>');
     return;

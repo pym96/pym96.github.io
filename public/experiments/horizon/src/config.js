@@ -25,6 +25,7 @@ export const DEFAULTS = {
 };
 
 export const THEMES = {
+  eclipse: { bg: '#0d0e10', ink: '#f7f3ea', pink: '#ffcb82', meta: '#0d0e10' },
   paper: { bg: '#f7f7f4', ink: '#15140f', pink: '#f81a86', meta: '#f7f7f4' },
   stage: { bg: '#12110e', ink: '#f2f1ec', pink: '#ff2b8f', meta: '#12110e' },
   pink: { bg: '#f81a86', ink: '#15140f', pink: '#f7f7f4', meta: '#f81a86' }

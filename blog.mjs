@@ -42,13 +42,14 @@ function readPost(file) {
 <link rel="alternate" type="application/rss+xml" title="Ryan Pan · Blog" href="/rss.xml">
 <link rel="stylesheet" href="/article.css">
 <link rel="stylesheet" href="/language.css">
-<script src="/language.js"></script>
+<script src="/language.js"></script><link rel="stylesheet" href="/theme.css"><script src="/theme.js"></script>
 </head><body>
 <header><a href="/">[/] ryan.pan</a>
 <span class="languages" role="group" aria-label="语言 / Language">
 <button data-language="zh-CN" lang="zh-CN" aria-label="中文">中</button><span aria-hidden="true">/</span><button data-language="en" lang="en">English</button>
 </span>
-<a href="/#blog">← <span lang="en">Blog</span><span lang="zh-CN">博客</span></a></header>
+<a href="/#blog">← <span lang="en">Blog</span><span lang="zh-CN">博客</span></a>
+<button class="eclipse" role="switch" aria-label="Dark mode" aria-checked="false"><span aria-hidden="true"></span></button></header>
 <main class="${zh ? 'translated' : ''}">${article}${zh?.article ?? ''}</main>
 <footer><a href="/#blog">← <span lang="en">All posts</span><span lang="zh-CN">全部文章</span></a><a href="/rss.xml">RSS ↗</a></footer>
 </body></html>`;

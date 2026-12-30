@@ -38,3 +38,15 @@ article[lang=zh-CN] :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 @media (max-width: 375px) {
   header { font-size: 12px; }
 }
+
+html[data-theme=dark] body { background: #0d0e10; color: #f5f1e9; }
+[data-theme=dark] :is(header,footer) { border-color: #393a3c; }
+[data-theme=dark] .meta { color: #b5b5b6; }
+[data-theme=dark] .lead { color: #cecbc4; }
+[data-theme=dark] a { color: #f1c987; }
+[data-theme=dark] a:is(:hover,:focus-visible) { color: #fff3dd; }
+[data-theme=dark] :is(code,pre) { background: #1d1e21; }
+@media (max-width: 410px) {
+  header { flex-wrap: wrap; gap: 4px 16px; padding-block: 10px; }
+  header a[href="/#blog"] { order: 1; width: 100%; }
+}

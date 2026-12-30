@@ -27,6 +27,8 @@ function Infall({ active }: { active: boolean }) {
     canvas.width = w * dpr; canvas.height = h * dpr; ctx.scale(dpr, dpr);
     const field = document.querySelector('.universe');
     const style = field ? getComputedStyle(field) : null;
+    const ink = style?.getPropertyValue('--ink') || '#55584a';
+    const accent = style?.getPropertyValue('--accent') || '#a86640';
     const cx = (parseFloat(style?.getPropertyValue('--hole-x') || '50') / 100) * w;
     const cy = (parseFloat(style?.getPropertyValue('--hole-y') || '50') / 100) * h;
     const start = performance.now(); let frame = 0;
@@ -40,7 +42,7 @@ function Infall({ active }: { active: boolean }) {
         const q = Math.max(0, Math.min(1, (t - p.delay) / .78));
         const r = p.r * Math.pow(1 - q, 2.2), a = p.a + q * q * 5;
         ctx.globalAlpha = Math.sin(q * Math.PI) * .85;
-        ctx.fillStyle = p.glyph === '*' ? '#a86640' : '#55584a';
+        ctx.fillStyle = p.glyph === '*' ? accent : ink;
         ctx.fillText(p.glyph, cx + Math.cos(a) * r, cy + Math.sin(a) * r * .63);
       }
       ctx.globalAlpha = 1;
@@ -97,9 +99,15 @@ export default function Home() {
     timer.current = setTimeout(() => openCollection(category), 1550);
   }
   useEffect(() => {
+    function syncTheme(event?: Event) {
+      iframe.current?.contentWindow?.postMessage({
+        type: 'portfolio-scene', action: 'theme', theme: document.documentElement.dataset.theme,
+        animate: event instanceof CustomEvent && event.detail.animate && universe.current?.classList.contains('phase-home'),
+      }, location.origin);
+    }
     function onMessage(e: MessageEvent) {
       if (e.origin !== location.origin || e.source !== iframe.current?.contentWindow) return;
-      if (e.data?.type === 'portfolio-ready') setReady(true);
+      if (e.data?.type === 'portfolio-ready') { setReady(true); syncTheme(); }
       if (e.data?.type !== 'portfolio-gravity' || !universe.current) return;
       const { time, x, y, reduced } = e.data;
       if (![time, x, y].every(Number.isFinite)) return;
@@ -126,7 +134,12 @@ export default function Home() {
       });
     }
     addEventListener('message', onMessage);
-    return () => { removeEventListener('message', onMessage); if (timer.current) clearTimeout(timer.current); };
+    addEventListener('portfolio-theme', syncTheme);
+    return () => {
+      removeEventListener('message', onMessage);
+      removeEventListener('portfolio-theme', syncTheme);
+      if (timer.current) clearTimeout(timer.current);
+    };
   }, []);
   useEffect(() => {
     if (phase === 'collection') { window.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }); }
@@ -176,9 +189,16 @@ export default function Home() {
         <span className="languages" role="group" aria-label={zh ? '语言' : 'Language'}>
           <button data-language="zh-CN" lang="zh-CN" aria-label="中文" aria-pressed={zh}>中</button>
           <span aria-hidden="true">/</span>
-          <button data-language="en" lang="en" aria-pressed={!zh}>English</button>
+          <button data-language="en" lang="en" aria-label="English" aria-pressed={!zh}><span className="english-long">English</span></button>
         </span>
-      </nav><button className="motion" disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? (zh ? '继续动画' : 'Resume animation') : (zh ? '暂停动画' : 'Pause animation')}>{paused ? '▷' : 'Ⅱ'}<span>{paused ? (zh ? ' 继续' : ' RESUME') : (zh ? ' 暂停' : ' PAUSE')}</span></button></header>
+      </nav>
+      <div className="scene-controls">
+        <button className="motion" disabled={phase === 'entering'} onClick={() => { scene(paused ? 'play' : 'pause'); setPaused(!paused); }} aria-label={paused ? (zh ? '继续动画' : 'Resume animation') : (zh ? '暂停动画' : 'Pause animation')}>{paused ? '▷' : 'Ⅱ'}<span>{paused ? (zh ? ' 继续' : ' RESUME') : (zh ? ' 暂停' : ' PAUSE')}</span></button>
+        <button className="eclipse" role="switch" aria-checked={document.documentElement.dataset.theme === 'dark'}
+          disabled={phase === 'entering'} aria-label={zh ? '深色模式' : 'Dark mode'} title={zh ? '深色模式' : 'Dark mode'}>
+          <span aria-hidden="true" />
+        </button>
+      </div></header>
     {phase !== 'collection' && <section className="portal-home" aria-label={zh ? '浏览各个栏目' : 'Explore work categories'} aria-busy={phase === 'entering'}>
       <div className="center-caption"><span className="tiny">RYAN PAN / YIMING</span><h1 lang="en">Attention is all we need<span>.</span></h1><p className="profile-identity">{zh ? <>研究生 · <strong>NVIDIA</strong> 实习生</> : <>Graduate student · Intern @ <strong>NVIDIA</strong></>}</p><p className="profile-interests">{zh ? '大语言模型、AI 智能体与后训练。' : 'LLMs, AI agents, and post-training.'}</p></div>
       <div className="hole-zone" aria-hidden="true" />

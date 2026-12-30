@@ -57,7 +57,11 @@ export function tick(dt) {
   H.kickV += (-H.kick * 60 - H.kickV * 9) * Math.min(sdt, 1 / 30);
   H.kick += H.kickV * Math.min(sdt, 1 / 30);
   H.pulseT += sdt;
-  H.spinT += sdt * (rm ? 0 : S.spin);
+  // A brief acceleration without moving the hole or changing the user's mass.
+  H.eclipseTime = rm || st.paused ? 1 : Math.min(1, H.eclipseTime + dt);
+  const eclipse = H.eclipseTime > .3 && H.eclipseTime < 1
+    ? Math.sin(Math.PI * (H.eclipseTime - .3) / .7) ** 2 : 0;
+  H.spinT += sdt * (rm ? 0 : S.spin * (1 + 4 * eclipse));
 
   U.rs = S.mass * I.m * (1 + H.kick);
   U.disk = I.disk; U.rout = I.rout; U.flash = I.flash; U.dot = I.dot;

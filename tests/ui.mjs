@@ -6,16 +6,29 @@ try {
 async function checkLayout(page,label){
  const state=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth, small:[...document.querySelectorAll('.category p,.work-entry p,.collection-heading p')].filter(e=>parseFloat(getComputedStyle(e).fontSize)<(e.matches('.category p') && innerWidth<=600 ? 14 : 16)).map(e=>e.className)}));
  assert.equal(state.overflow,false,`${label} overflows`);assert.deepEqual(state.small,[],`${label} tiny copy`);
+ const header=await page.locator('.topbar button, .topbar a, body > header button, body > header a').evaluateAll(es=>es.map(e=>{
+   const {left,right,top,bottom}=e.getBoundingClientRect();return {left,right,top,bottom};
+ }));
+ for(const [i,a] of header.entries()){
+  assert.ok(a.left>=0 && a.right<=page.viewportSize().width,`${label} header clipped`);
+  for(const b of header.slice(i+1)) assert.ok(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,`${label} header overlap`);
+ }
 }
 for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[1440,768],[1024,600],[768,1024],[700,900],[390,844],[320,568]])){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
  page.on('pageerror',e=>failures.push(`${width}: ${e.message}`));
  await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await page.waitForTimeout(400);
  await checkLayout(page,`${width} home`);
+ const theme=page.getByRole('switch');
+ assert.equal(await theme.getAttribute('aria-checked'),'false');
+ await theme.press('Space');
+ assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ assert.equal(await page.evaluate(()=>document.getAnimations().some(a=>a.animationName==='eclipse-reveal')),false);
  const chinese=page.getByRole('button',{name:'中文',exact:true});
  const english=page.getByRole('button',{name:'English',exact:true});
  assert.equal(await english.getAttribute('aria-pressed'),'true');
  await chinese.click();
+ assert.equal(await theme.getAttribute('aria-label'),'深色模式');
  assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
  assert.equal(await page.locator('.category-0 h2').getAttribute('aria-label'),'项目');
  await checkLayout(page,`${width} Chinese home`);
@@ -106,6 +119,10 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
   await page.locator('.post-row').first().click();
   await page.waitForURL('**/blog/*/');
   await page.reload();
+  assert.equal(await theme.getAttribute('aria-checked'),'true');
+  await theme.click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  await theme.click();
   assert.equal(await page.locator('article:visible h1').innerText(),chineseTitle);
   assert.equal(await page.locator('article:visible').getAttribute('lang'),'zh-CN');
   await checkLayout(page,'Chinese article');
@@ -127,6 +144,10 @@ page.on('pageerror',e=>failures.push(e.message));
 await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');
 await page.waitForFunction(()=>!document.querySelector('.move-toggle').disabled);
 const frame=page.frame({url:/experiments\/horizon/});
+await page.getByRole('switch').click();
+await frame.waitForFunction(()=>document.documentElement.dataset.theme==='eclipse');
+await page.waitForFunction(()=>document.getAnimations().some(a=>a.animationName==='eclipse-reveal'));
+await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.animationName==='eclipse-reveal').map(a=>a.finished)));
 await page.getByRole('button',{name:'Pause animation',exact:true}).filter({visible:true}).click();
 assert.equal(await frame.evaluate(()=>window.__demo.state.intro>=0),true);
 let rs=await frame.evaluate(()=>window.__demo.state.rs);
@@ -137,6 +158,10 @@ await page.getByRole('button',{name:'Move black hole',exact:true}).click();
 const before=await frame.evaluate(()=>window.__demo.state.hole);
 await page.mouse.move(720,500);await page.mouse.down();await page.mouse.move(790,530,{steps:5});await page.mouse.up();
 const after=await frame.evaluate(()=>window.__demo.state.hole);assert.notDeepEqual(after,before,'drag moves scene');
+await page.getByRole('switch').click();
+await frame.waitForFunction(()=>document.documentElement.dataset.theme==='paper');
+assert.deepEqual(await frame.evaluate(()=>window.__demo.state.hole),after,'theme preserves paused manual position');
+await page.waitForTimeout(850);
 await page.getByRole('button',{name:'Move black hole',exact:true}).click();
 await page.locator('.category-0').click();await page.waitForSelector('.collection');assert.equal(await page.locator('.work-entry').count(),11);
 const video=page.locator('video').first();await video.evaluate(v=>{v.muted=true;return v.play()});await page.waitForTimeout(250);assert.ok(await video.evaluate(v=>v.currentTime>0),'video playback');
@@ -180,7 +205,10 @@ await page.close();console.log('PASS interactions');
 // CSS fallback still exposes operable controls when WebGL2 is unavailable.
 const fallback=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
 await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl2')return null;return original.call(this,type,...args)}});
-await fallback.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await fallback.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await fallback.locator('dialog').evaluate(e=>e.open),true);await fallback.keyboard.press('Escape');await fallback.locator('.category-2').click();await fallback.getByRole('button',{name:'Projects',exact:true}).click();assert.equal(await fallback.locator('.work-entry').count(),11);await checkLayout(fallback,'WebGL fallback');
+await fallback.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');
+await fallback.getByRole('switch').click();
+assert.equal(await fallback.locator('html').getAttribute('data-theme'),'dark');
+await fallback.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await fallback.locator('dialog').evaluate(e=>e.open),true);await fallback.keyboard.press('Escape');await fallback.locator('.category-2').click();await fallback.getByRole('button',{name:'Projects',exact:true}).click();assert.equal(await fallback.locator('.work-entry').count(),11);await checkLayout(fallback,'WebGL fallback');
 await fallback.close();console.log('PASS no WebGL2 fallback');
 assert.deepEqual(failures,[]);
 } finally { await browser.close(); }

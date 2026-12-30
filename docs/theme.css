@@ -1,0 +1,87 @@
+/* The moon and the sun have the same orbit on the homepage and in articles. */
+button.eclipse {
+  --track: 68px;
+  --disc: 26px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--track);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.eclipse:focus-visible { outline: 2px solid #518bcd; outline-offset: 2px; }
+.eclipse > span {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: calc(var(--disc) + 6px);
+  background: linear-gradient(115deg,#cfcdc9,#eeede9 44%,#fff4d5);
+  border-radius: 100px;
+  box-shadow: inset 1px 2px 4px #24212433, inset 0 -1px 1px #fff, 0 1px 0 #fff;
+}
+.eclipse > span::before, .eclipse > span::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+}
+.eclipse > span::before {
+  right: 3px;
+  background: radial-gradient(#fff 12%,#fffdda 61%,#ffd06c 75%);
+  box-shadow: 0 0 3px #ffd582, 0 0 12px 3px #ffcf6b90, 0 0 26px 3px #ffc45c45;
+}
+.eclipse > span::after {
+  left: 3px;
+  background:
+    radial-gradient(circle at 30% 30%, #564e492b 5%, #f9f8ec66 7%, transparent 10%),
+    radial-gradient(circle at 66% 69%, #7c716342 4%, #fff6 6%, transparent 9%),
+    radial-gradient(circle at 44% 55%, #5e554f33 6%, transparent 14%),
+    radial-gradient(circle at 70% 27%, #75685926 3%, transparent 7%),
+    radial-gradient(circle at 24% 65%, #2724212e 8%, transparent 15%),
+    radial-gradient(circle at 87% 36%, #fffae6, #d5d4ce 42%, #898887 77%, #555657);
+  box-shadow: inset -1px 0 1px #fff9da, -2px 2px 4px #29272447;
+}
+html[data-theme=dark] { color-scheme: dark; background-color: #0d0e10; }
+[data-theme=dark] .eclipse > span {
+  background:
+    radial-gradient(circle at 17% 42%, #fff9 0.6px, transparent 1px),
+    radial-gradient(circle at 31% 65%, #ffedbeaa 0.8px, transparent 1.2px),
+    radial-gradient(circle at 44% 27%, #fff8 0.5px, transparent 1px),
+    linear-gradient(115deg,#07080b,#1a1b21);
+  box-shadow: inset 0 2px 5px #000b, 0 0 0 1px #ffffff18;
+}
+[data-theme=dark] .eclipse > span::before {
+  box-shadow: 0 0 3px 1px #ffdfac, 0 0 10px #ffc47d91, 0 0 22px #ffc47d35;
+}
+[data-theme=dark] .eclipse > span::after {
+  transform: translateX(calc(var(--track) - var(--disc) - 6px));
+  background: radial-gradient(circle at 35% 30%, #202023, #07080a 72%);
+  box-shadow: inset -1px 0 1px #ffffff30, 0 0 0 1px #fff6d8;
+}
+[data-theme=dark] .languages { color: #bdbbb4; }
+[data-theme=dark] .languages button:is([aria-pressed=true], :hover) { color: #fff2d5; }
+@media (prefers-reduced-motion: no-preference) {
+  .eclipse { view-transition-name: eclipse-switch; }
+  .eclipse > span::after { transition: transform .31s cubic-bezier(.5,0,.2,1), box-shadow .32s; }
+  .eclipse > span::before { transition: box-shadow .5s, filter .25s; }
+  .eclipse:hover > span::before { filter: brightness(1.14) drop-shadow(0 0 4px #ffd996); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-group(eclipse-switch) { z-index: 1; }
+  ::view-transition-old(eclipse-switch) { display: none; }
+  ::view-transition-new(eclipse-switch) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: eclipse-reveal .58s .19s cubic-bezier(.43,0,.21,1) both; }
+  @keyframes eclipse-reveal {
+    from { clip-path: circle(0 at var(--eclipse-origin)); }
+    100% { clip-path: circle(var(--eclipse-radius) at var(--eclipse-origin)); }
+  }
+}
+@media (max-width: 700px) {
+  button.eclipse { --track: 50px; --disc: 19px; }
+}

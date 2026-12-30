@@ -52,14 +52,19 @@ function drawScene() {
   gl.uniform1f(u.uHot, 3.0);
   const dark = S.theme === 'stage';
   gl.uniform1f(u.uPageTone, PORTAL_MODE ? 0.09 : dark ? 0.4 : 0.5);
-  gl.uniform1f(u.uGlow, PORTAL_MODE ? 0 : dark ? 0.16 : 0.1);
+  gl.uniform1f(u.uGlow, PORTAL_MODE ? (S.theme === 'eclipse' ? .045 : 0) : dark ? 0.16 : 0.1);
   gl.uniform1f(u.uThetaE, Math.sqrt(thetaE2(U.rs)));
   gl.uniform1f(u.uLens, PORTAL_MODE ? 0.12 : ss(0.05, 0.6, U.rs / Math.max(S.mass, 0.01)));
   gl.uniform4f(u.uBox, G.box[0], G.box[1], G.box[2], G.box[3]);
   const tE = Math.sqrt(thetaE2(Math.max(U.rs, 0.02)));
   gl.uniform2f(u.uTaper, tE * 1.0, tE * 0.38 + 0.015);
   const pr = H.pulseT * 0.95 + 0.05, pa = H.pulseA * Math.exp(-H.pulseT * 1.6);
-  gl.uniform4f(u.uPulse, pr, pa > 0.02 ? pa : 0, 0.07, 0);
+  if (H.eclipseTime < 1 && H.eclipseTime > .3) {
+    const t = (H.eclipseTime - .3) / .7;
+    gl.uniform4f(u.uPulse, tE * (.65 + 1.8 * t), 2.4 * Math.sin(Math.PI * t), .16, 0);
+  } else {
+    gl.uniform4f(u.uPulse, pr, pa > 0.02 ? pa : 0, 0.07, 0);
+  }
   const [dcx, dcy] = cellOf(H.x, H.y);
   gl.uniform2i(u.uDotCell, Math.floor(dcx), Math.floor(dcy));
   gl.uniform1f(u.uDot, U.dot);
@@ -83,6 +88,7 @@ function drawGlyphs() {
   gl.uniform1i(v.uPerRow, G.perRow);
   gl.uniform3fv(v.uBg, col.bg); gl.uniform3fv(v.uInk, col.ink); gl.uniform3fv(v.uPink, col.pink);
   gl.uniform1f(v.uAccentOn, S.accent ? 1 : 0);
+  gl.uniform1f(v.uEclipse, S.theme === 'eclipse' ? 1 : 0);
   gl.uniform2f(v.uOff, G.offX, G.offY);
   gl.uniform2f(v.uCellD, G.cw, G.ch);
   gl.uniform2f(v.uGrid, G.cols, G.rows);

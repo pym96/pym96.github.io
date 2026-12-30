@@ -6,7 +6,7 @@ out vec4 o;
 uniform sampler2D uData, uAtlas;
 uniform int uPerRow;
 uniform vec3 uBg, uInk, uPink;
-uniform float uAccentOn;
+uniform float uAccentOn, uEclipse;
 uniform vec2 uOff, uCellD, uGrid, uCanvas;
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uCanvas.y - gl_FragCoord.y) - uOff;
@@ -20,7 +20,10 @@ void main(){
   vec3 col = uInk; float k;
   if (d.b > 0.5 && uAccentOn > 0.5) { col = uPink; k = max(tone, 0.6); }
   else if (d.a > 0.5) k = tone;
-  else k = 0.3 + 0.7 * smoothstep(0.0, 0.85, tone);
+  else {
+    k = 0.3 + 0.7 * smoothstep(0.0, 0.85, tone);
+    col = mix(col, uPink, uEclipse * (1.0 - .78 * smoothstep(.2, 1., tone)));
+  }
   vec2 lp = px - cf * uCellD;
   ivec2 ap = ivec2((gi % uPerRow) * int(uCellD.x) + int(lp.x), (gi / uPerRow) * int(uCellD.y) + int(lp.y));
   float a = texelFetch(uAtlas, ap, 0).a;
