@@ -80,7 +80,7 @@ html[data-theme=dark] { color-scheme: dark; background-color: #0d0e10; }
   html[data-eclipse-burst]::view-transition-new(root) {
     animation-duration: .66s;
     animation-delay: .16s;
-    animation-timing-function: cubic-bezier(.36,0,.12,1);
+    animation-timing-function: cubic-bezier(.38,0,.35,1);
   }
   @keyframes eclipse-reveal {
     from { clip-path: circle(0 at var(--eclipse-origin)); }

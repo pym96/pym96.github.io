@@ -25,7 +25,7 @@ function boot() {
     }
     // Read once before drawing. Embedded pages from other origins cannot share a theme.
     try { setPortalTheme(parent.document.documentElement.dataset.theme, false); }
-    catch { setPortalTheme('dark', false); }
+    catch { setPortalTheme('light', false); }
     addEventListener('message', ({ origin, source, data }) => {
       if (origin !== location.origin || source !== parent || data?.type !== 'portfolio-scene') return;
       if (data.action === 'theme') setPortalTheme(data.theme, data.animate);

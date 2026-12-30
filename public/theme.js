@@ -21,8 +21,8 @@
   }
 
   function restore() {
-    try { apply(localStorage.getItem(key) === 'light' ? 'light' : 'dark'); }
-    catch { apply(root.dataset.theme || 'dark'); }
+    try { apply(localStorage.getItem(key) === 'dark' ? 'dark' : 'light'); }
+    catch { apply(root.dataset.theme || 'light'); }
   }
 
   restore();

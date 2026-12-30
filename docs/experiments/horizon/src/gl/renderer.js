@@ -48,7 +48,7 @@ function drawScene() {
   gl.uniform1f(u.uRin, RIN * (1 - 0.18 * clamp(S.spin - 1, 0, 1)));
   gl.uniform1f(u.uRout, U.rout);
   gl.uniform1f(u.uSpinT, H.spinT);
-  gl.uniform1f(u.uBright, S.bright * U.flash * (1 + 2.1 * H.flare));
+  gl.uniform1f(u.uBright, S.bright * U.flash * (1 + .85 * H.flare));
   gl.uniform1f(u.uHot, 3.0);
   const dark = S.theme === 'stage';
   gl.uniform1f(u.uPageTone, PORTAL_MODE ? 0.09 : dark ? 0.4 : 0.5);
@@ -62,7 +62,7 @@ function drawScene() {
   if (H.eclipseTime > 0 && H.eclipseTime < 1) {
     const t = H.eclipseTime;
     gl.uniform4f(u.uPulse, .5 * tE + t * Math.hypot(G.gw, G.gh) / G.unit * .68,
-      5 * bump(t, 0, 1), .105, .65);
+      2.5 * bump(t, 0, 1), .105, .35);
   } else {
     gl.uniform4f(u.uPulse, pr, pa > 0.02 ? pa : 0, 0.07, 0);
   }
@@ -103,15 +103,15 @@ const sparks = '.*+:=-/|01<>'.split('').map(c => c.charCodeAt(0) - 32);
 const gold = [1, .72, .31], copper = [.69, .32, .07];
 function drawBurst(n) {
   const t = H.eclipseTime;
-  const count = Math.min(MAXP - parts.length, Math.round(Math.min(720, G.unit / G.dpr * .8)));
+  const count = Math.min(MAXP - parts.length, Math.round(Math.min(360, G.unit / G.dpr * .4)));
   const cx = G.W / 2 + H.x * G.unit, cy = G.H / 2 - H.y * G.unit;
   const rim = 2.65 * U.rs / K;
-  const reach = Math.hypot(G.gw, G.gh) / G.unit * .56;
+  const reach = Math.hypot(G.gw, G.gh) / G.unit * .34;
   for (let i = 0; i < count; i++) {
     const seed = (i * .754877666) % 1;
     const age = clamp((t - .03 - seed * .23) / .74);
     if (age === 0 || age === 1) continue;
-    const alpha = ss(0, .1, age) * (1 - ss(.42, 1, age));
+    const alpha = .8 * ss(0, .1, age) * (1 - ss(.42, 1, age));
     const speed = .15 + .85 * ((i * .56984029) % 1) ** 2;
     const start = i * 2.39996323;
     for (let j = TRAIL; j >= 0; j--) {

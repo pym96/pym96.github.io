@@ -60,10 +60,10 @@ export function tick(dt) {
   // Follow wall time so the impulse stays in step with the CSS reveal on slow GPUs.
   if (rm || st.paused) H.eclipseStart = -Infinity;
   H.eclipseTime = clamp((performance.now() - H.eclipseStart - 160) / 1050);
-  H.flare = ss(0, .18, H.eclipseTime) * (1 - ss(.18, .82, H.eclipseTime));
-  H.spinT += sdt * (rm ? 0 : S.spin * (1 + 9 * H.flare));
+  H.flare = ss(0, .24, H.eclipseTime) * (1 - ss(.24, .82, H.eclipseTime));
+  H.spinT += sdt * (rm ? 0 : S.spin * (1 + 4 * H.flare));
 
-  U.rs = S.mass * I.m * (1 + H.kick) * (1 + .24 * H.flare);
+  U.rs = S.mass * I.m * (1 + H.kick) * (1 + .12 * H.flare);
   U.disk = I.disk; U.rout = I.rout; U.flash = I.flash; U.dot = I.dot;
 
   if (I.eat && S.eat && sdt > 0 && !rm) eat(sdt, false);
