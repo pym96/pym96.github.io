@@ -143,6 +143,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1000}});
 page.on('pageerror',e=>failures.push(e.message));
 await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');
 await page.waitForFunction(()=>!document.querySelector('.move-toggle').disabled);
+assert.equal(await page.locator('.scene iframe').evaluate(f=>getComputedStyle(f).opacity),'1');
 const frame=page.frame({url:/experiments\/horizon/});
 await page.getByRole('switch').click();
 await frame.waitForFunction(()=>document.documentElement.dataset.theme==='eclipse');
@@ -207,6 +208,7 @@ const fallback=await browser.newPage({viewport:{width:390,height:844},reducedMot
 await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl2')return null;return original.call(this,type,...args)}});
 await fallback.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');
 await fallback.getByRole('switch').click();
+assert.equal(await fallback.locator('.scene iframe').evaluate(f=>getComputedStyle(f).opacity),'0');
 assert.equal(await fallback.locator('html').getAttribute('data-theme'),'dark');
 await fallback.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await fallback.locator('dialog').evaluate(e=>e.open),true);await fallback.keyboard.press('Escape');await fallback.locator('.category-2').click();await fallback.getByRole('button',{name:'Projects',exact:true}).click();assert.equal(await fallback.locator('.work-entry').count(),11);await checkLayout(fallback,'WebGL fallback');
 await fallback.close();console.log('PASS no WebGL2 fallback');

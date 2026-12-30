@@ -87,7 +87,6 @@ function boot() {
       }
       if (event.data.action === 'feed') { setPaused(false); feed(); }
     });
-    parent.postMessage({ type: 'portfolio-ready' }, location.origin);
   }
 
   G.dpr = Math.min(2, devicePixelRatio || 1);
@@ -101,7 +100,9 @@ function boot() {
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
     tick(dt);
     if (!PORTAL_MODE || !st.paused || G.W !== renderedW || G.H !== renderedH || G.pageDirty) {
+      const firstFrame = renderedW === 0;
       render(); renderedW = G.W; renderedH = G.H;
+      if (PORTAL_MODE && firstFrame) parent.postMessage({ type: 'portfolio-ready' }, location.origin);
     }
     if (PORTAL_MODE && now - sent > 45) {
       parent.postMessage({ type: 'portfolio-gravity', time: st.sim,

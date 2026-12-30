@@ -170,7 +170,7 @@ export default function Home() {
     return () => window.removeEventListener('wheel', resizeHole);
   }, [phase, ready]);
   return <main ref={universe} className={`universe phase-${phase}`}>
-    <div className="scene" aria-hidden="true"><iframe ref={iframe} src="/experiments/horizon/index.html?preset=portal" title={zh ? '动态 ASCII 黑洞' : 'A living ASCII black hole'} tabIndex={-1} /><div className="scene-vignette" /></div>
+    <div className="scene" aria-hidden="true"><iframe ref={iframe} style={{ opacity: ready ? 1 : 0 }} src="/experiments/horizon/index.html?preset=portal" title={zh ? '动态 ASCII 黑洞' : 'A living ASCII black hole'} tabIndex={-1} /><div className="scene-vignette" /></div>
     <dialog ref={about} className="about-dialog" aria-labelledby="about-title" onClick={event => { if (event.target === event.currentTarget) { const box = event.currentTarget.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) about.current?.close(); } }}>
       <div className="about-top"><span>{zh ? '关于 Ryan' : 'About Ryan'}</span><button className="about-close" onClick={() => about.current?.close()} aria-label={zh ? '关闭个人介绍' : 'Close about me'} autoFocus>{zh ? '关闭 ×' : 'Close ×'}</button></div>
       <div className="about-identity"><pre aria-hidden="true">{'[ R P ]\n  /_>'}</pre><div><span className="tiny">{zh ? '你好，世界。' : 'HELLO, WORLD.'}</span><h2 id="about-title">{zh ? '我是 Ryan Pan' : 'I’m Ryan Pan'}<span>.</span></h2><p>{zh ? '研究生，正在 NVIDIA 实习。我对模型在不同情境下的表现很好奇。' : 'Graduate student · Intern @ NVIDIA. Curious about how models behave.'}</p></div></div>
