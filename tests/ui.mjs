@@ -14,11 +14,22 @@ async function checkLayout(page,label){
   for(const b of header.slice(i+1)) assert.ok(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,`${label} header overlap`);
  }
 }
+async function checkMotto(page, expected){
+ const motto=page.locator('.profile-motto');
+ assert.equal(await motto.textContent(),expected);
+ const box=await motto.boundingBox();
+ const feature=await page.locator('.pan-feature').boundingBox();
+ const first=await page.locator('.category-0').boundingBox();
+ assert.ok(box.y+box.height<=first.y,'motto overlaps a category');
+ assert.ok(box.y+box.height<=feature.y || feature.y+feature.height<=box.y,'motto overlaps the demo');
+ assert.ok(await motto.locator('span').evaluateAll(parts=>parts.every(p=>p.offsetHeight<=Math.ceil(parseFloat(getComputedStyle(p).lineHeight)))),'motto breaks mid-phrase');
+}
 for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[1440,768],[1024,600],[768,1024],[700,900],[390,844],[320,568]])){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
  page.on('pageerror',e=>failures.push(`${width}: ${e.message}`));
  await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await page.waitForTimeout(400);
  await checkLayout(page,`${width} home`);
+ await checkMotto(page,'Stay healthy, get wealthy, seek truth, give love, and create beauty.');
  const theme=page.getByRole('switch');
  assert.equal(await theme.getAttribute('aria-checked'),'true');
  assert.equal(await page.evaluate(()=>localStorage.getItem('portfolio.theme')),null);
@@ -33,6 +44,7 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
  assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
  assert.equal(await page.locator('.category-0 h2').getAttribute('aria-label'),'项目');
  await checkLayout(page,`${width} Chinese home`);
+ await checkMotto(page,'保持健康，努力赚钱，追求真理，付出爱，创造美。');
  await english.click();
  assert.equal(await page.locator('.category').first().evaluate(e=>getComputedStyle(e).borderRadius),'0px','homepage keeps original unboxed entries');
  const bounds=await page.locator('.size-control').boundingBox();assert.ok(bounds.x>=0 && bounds.x+bounds.width<=width,`${width}: toolbar clipped`);

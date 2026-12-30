@@ -200,7 +200,17 @@ export default function Home() {
         </button>
       </div></header>
     {phase !== 'collection' && <section className="portal-home" aria-label={zh ? '浏览各个栏目' : 'Explore work categories'} aria-busy={phase === 'entering'}>
-      <div className="center-caption"><span className="tiny">RYAN PAN / YIMING</span><h1 lang="en">Attention is all we need<span>.</span></h1><p className="profile-identity">{zh ? <>研究生 · <strong>NVIDIA</strong> 实习生</> : <>Graduate student · Intern @ <strong>NVIDIA</strong></>}</p><p className="profile-interests">{zh ? '大语言模型、AI 智能体与后训练。' : 'LLMs, AI agents, and post-training.'}</p></div>
+      <div className="center-caption">
+        <span className="tiny">RYAN PAN / YIMING</span>
+        <h1 lang="en">Attention is all we need<span>.</span></h1>
+        <p className="profile-identity">
+          {zh ? <>研究生 · <strong>NVIDIA</strong> 实习生</> : <>Graduate student · Intern @ <strong>NVIDIA</strong></>}
+          <span className="profile-interests">{zh ? '大语言模型、AI 智能体与后训练。' : 'LLMs, AI agents, and post-training.'}</span>
+        </p>
+        <p className="profile-motto">{zh
+          ? <><span>保持健康，努力赚钱，</span><span>追求真理，付出爱，创造美。</span></>
+          : <><span>Stay healthy, get wealthy, seek truth,</span> <span>give love, and create beauty.</span></>}</p>
+      </div>
       <div className="hole-zone" aria-hidden="true" />
       {moveEnabled && phase === 'home' && <div className="drag-surface" aria-hidden="true"
         onPointerDown={event => {
