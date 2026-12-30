@@ -21,11 +21,11 @@ function boot() {
       S.theme = theme === 'dark' ? 'eclipse' : 'paper';
       applyTheme(true);
       G.pageDirty = true;
-      H.eclipseTime = animate && !reduced() && !st.paused ? 0 : 1;
+      H.eclipseStart = animate && !reduced() && !st.paused ? performance.now() : -Infinity;
     }
     // Read once before drawing. Embedded pages from other origins cannot share a theme.
     try { setPortalTheme(parent.document.documentElement.dataset.theme, false); }
-    catch { setPortalTheme('light', false); }
+    catch { setPortalTheme('dark', false); }
     addEventListener('message', ({ origin, source, data }) => {
       if (origin !== location.origin || source !== parent || data?.type !== 'portfolio-scene') return;
       if (data.action === 'theme') setPortalTheme(data.theme, data.animate);
@@ -58,7 +58,11 @@ function boot() {
     st.intro = 12;
     addEventListener('message', (event) => {
       if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'portfolio-scene') return;
-      if (event.data.action === 'pause') setPaused(true);
+      if (event.data.action === 'pause') {
+        setPaused(true);
+        // Render once without the temporary flare before freezing the canvas.
+        G.pageDirty = true;
+      }
       if (event.data.action === 'play') setPaused(false);
       if (event.data.action === 'enable-move') {
         H.manual = true; H.tx = H.x; H.ty = H.y; H.vx = H.vy = 0;
@@ -74,6 +78,7 @@ function boot() {
         H.x = H.tx = (x - .5) * G.W / G.unit;
         H.y = H.ty = (.5 - y) * G.H / G.unit;
         H.vx = H.vy = 0;
+        sent = 0;
         G.pageDirty = true;
       }
       if (event.data.action === 'resize' && Number.isFinite(event.data.delta)) {
@@ -104,7 +109,7 @@ function boot() {
       render(); renderedW = G.W; renderedH = G.H;
       if (PORTAL_MODE && firstFrame) parent.postMessage({ type: 'portfolio-ready' }, location.origin);
     }
-    if (PORTAL_MODE && now - sent > 45) {
+    if (PORTAL_MODE && (!sent || now - sent > 45)) {
       parent.postMessage({ type: 'portfolio-gravity', time: st.sim,
         x: H.x * G.unit / G.W, y: -H.y * G.unit / G.H,
         reduced: reduced(), paused: st.paused }, location.origin);

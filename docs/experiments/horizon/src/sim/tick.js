@@ -57,13 +57,13 @@ export function tick(dt) {
   H.kickV += (-H.kick * 60 - H.kickV * 9) * Math.min(sdt, 1 / 30);
   H.kick += H.kickV * Math.min(sdt, 1 / 30);
   H.pulseT += sdt;
-  // A brief acceleration without moving the hole or changing the user's mass.
-  H.eclipseTime = rm || st.paused ? 1 : Math.min(1, H.eclipseTime + dt);
-  const eclipse = H.eclipseTime > .3 && H.eclipseTime < 1
-    ? Math.sin(Math.PI * (H.eclipseTime - .3) / .7) ** 2 : 0;
-  H.spinT += sdt * (rm ? 0 : S.spin * (1 + 4 * eclipse));
+  // Follow wall time so the impulse stays in step with the CSS reveal on slow GPUs.
+  if (rm || st.paused) H.eclipseStart = -Infinity;
+  H.eclipseTime = clamp((performance.now() - H.eclipseStart - 160) / 1050);
+  H.flare = ss(0, .18, H.eclipseTime) * (1 - ss(.18, .82, H.eclipseTime));
+  H.spinT += sdt * (rm ? 0 : S.spin * (1 + 9 * H.flare));
 
-  U.rs = S.mass * I.m * (1 + H.kick);
+  U.rs = S.mass * I.m * (1 + H.kick) * (1 + .24 * H.flare);
   U.disk = I.disk; U.rout = I.rout; U.flash = I.flash; U.dot = I.dot;
 
   if (I.eat && S.eat && sdt > 0 && !rm) eat(sdt, false);

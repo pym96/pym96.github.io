@@ -21,8 +21,8 @@
   }
 
   function restore() {
-    try { apply(localStorage.getItem(key) === 'dark' ? 'dark' : 'light'); }
-    catch { apply(root.dataset.theme || 'light'); }
+    try { apply(localStorage.getItem(key) === 'light' ? 'light' : 'dark'); }
+    catch { apply(root.dataset.theme || 'dark'); }
   }
 
   restore();
@@ -43,11 +43,16 @@
       return;
     }
 
+    // The fixed canvas reports the live centre, including manual dragging.
+    const home = document.querySelector('.universe.phase-home');
+    const hole = home && home.style.getPropertyValue('--hole-x');
     const box = button.getBoundingClientRect();
-    const x = box.right - box.width / 4, y = box.top + box.height / 2;
+    const x = hole ? innerWidth * parseFloat(hole) / 100 : box.right - box.width / 4;
+    const y = hole ? innerHeight * parseFloat(home.style.getPropertyValue('--hole-y')) / 100 : box.top + box.height / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     root.style.setProperty('--eclipse-origin', x + 'px ' + y + 'px');
     root.style.setProperty('--eclipse-radius', Math.ceil(radius) + 'px');
+    root.toggleAttribute('data-eclipse-burst', Boolean(hole));
     transition = document.startViewTransition(() => apply(theme, true));
   });
 })();

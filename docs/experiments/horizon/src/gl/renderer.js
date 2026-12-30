@@ -48,7 +48,7 @@ function drawScene() {
   gl.uniform1f(u.uRin, RIN * (1 - 0.18 * clamp(S.spin - 1, 0, 1)));
   gl.uniform1f(u.uRout, U.rout);
   gl.uniform1f(u.uSpinT, H.spinT);
-  gl.uniform1f(u.uBright, S.bright * U.flash);
+  gl.uniform1f(u.uBright, S.bright * U.flash * (1 + 2.1 * H.flare));
   gl.uniform1f(u.uHot, 3.0);
   const dark = S.theme === 'stage';
   gl.uniform1f(u.uPageTone, PORTAL_MODE ? 0.09 : dark ? 0.4 : 0.5);
@@ -59,9 +59,10 @@ function drawScene() {
   const tE = Math.sqrt(thetaE2(Math.max(U.rs, 0.02)));
   gl.uniform2f(u.uTaper, tE * 1.0, tE * 0.38 + 0.015);
   const pr = H.pulseT * 0.95 + 0.05, pa = H.pulseA * Math.exp(-H.pulseT * 1.6);
-  if (H.eclipseTime < 1 && H.eclipseTime > .3) {
-    const t = (H.eclipseTime - .3) / .7;
-    gl.uniform4f(u.uPulse, tE * (.65 + 1.8 * t), 2.4 * Math.sin(Math.PI * t), .16, 0);
+  if (H.eclipseTime > 0 && H.eclipseTime < 1) {
+    const t = H.eclipseTime;
+    gl.uniform4f(u.uPulse, .5 * tE + t * Math.hypot(G.gw, G.gh) / G.unit * .68,
+      5 * bump(t, 0, 1), .105, .65);
   } else {
     gl.uniform4f(u.uPulse, pr, pa > 0.02 ? pa : 0, 0.07, 0);
   }
@@ -96,9 +97,40 @@ function drawGlyphs() {
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 
-// pass 3: eaten letters on top, pink while they are pulled, ink as they fall, a short trail behind
+// Draw a short spiral of glyphs off the disk using the existing atlas and particle buffer.
+// Every trail samples the same orbit at earlier times, independent of frame rate.
+const sparks = '.*+:=-/|01<>'.split('').map(c => c.charCodeAt(0) - 32);
+const gold = [1, .72, .31], copper = [.69, .32, .07];
+function drawBurst(n) {
+  const t = H.eclipseTime;
+  const count = Math.min(MAXP - parts.length, Math.round(Math.min(720, G.unit / G.dpr * .8)));
+  const cx = G.W / 2 + H.x * G.unit, cy = G.H / 2 - H.y * G.unit;
+  const rim = 2.65 * U.rs / K;
+  const reach = Math.hypot(G.gw, G.gh) / G.unit * .56;
+  for (let i = 0; i < count; i++) {
+    const seed = (i * .754877666) % 1;
+    const age = clamp((t - .03 - seed * .23) / .74);
+    if (age === 0 || age === 1) continue;
+    const alpha = ss(0, .1, age) * (1 - ss(.42, 1, age));
+    const speed = .15 + .85 * ((i * .56984029) % 1) ** 2;
+    const start = i * 2.39996323;
+    for (let j = TRAIL; j >= 0; j--) {
+      const u = Math.max(0, age - j * .008);
+      const r = G.unit * (rim * (1 + seed * .25) + reach * speed * u ** 1.4);
+      const angle = start + (1 - Math.exp(-4 * u)) * (2.4 + seed);
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle) * (.72 + .28 * u);
+      pdata.set([x, y, j ? DOT : sparks[i % sparks.length],
+        alpha * (j ? .6 * (1 - j / (TRAIL + 1)) : 1), (i % 4 ? 1 : -1) * (j ? .85 : 1 + seed * .68)], n++ * 5);
+    }
+  }
+  return n;
+}
+
+// pass 3: letters and trails on top
 function drawParticles() {
-  if (!parts.length) return;
+  const burst = H.eclipseTime > 0 && H.eclipseTime < 1;
+  if (!parts.length && !burst) return;
   let n = 0;
   const toPx = (x, y) => [G.offX + G.gw / 2 + x * G.unit, G.offY + G.gh / 2 - y * G.unit];
   for (const p of parts) {
@@ -114,6 +146,7 @@ function drawParticles() {
     const sc = 1 + 0.45 * bump(e, 0, 0.7) - 0.45 * ss(0.6, 1, e);
     pdata.set([x, y, p.g, 2 + a, (e < 0.8 ? 1 : -1) * sc], n * 5); n++;
   }
+  if (burst) n = drawBurst(n);
   gl.bindVertexArray(pvao);
   gl.bindBuffer(gl.ARRAY_BUFFER, pbuf);
   gl.bufferSubData(gl.ARRAY_BUFFER, 0, pdata, 0, n * 5);
@@ -125,8 +158,10 @@ function drawParticles() {
   gl.uniform2f(w.uCellD, G.cw, G.ch);
   gl.uniform2f(w.uCanvas, G.W, G.H);
   gl.uniform1f(w.uSize, Math.max(G.cw, G.ch));
-  gl.uniform1f(w.uAccentOn, S.accent ? 1 : 0);
-  gl.uniform3fv(w.uInk, col.ink); gl.uniform3fv(w.uPink, col.pink); gl.uniform3fv(w.uBg, col.bg);
+  gl.uniform1f(w.uAccentOn, S.accent || burst ? 1 : 0);
+  gl.uniform3fv(w.uInk, col.ink);
+  gl.uniform3fv(w.uPink, burst ? (S.theme === 'eclipse' ? gold : copper) : col.pink);
+  gl.uniform3fv(w.uBg, col.bg);
   gl.drawArrays(gl.POINTS, 0, n);
   gl.disable(gl.BLEND);
   gl.bindVertexArray(null);

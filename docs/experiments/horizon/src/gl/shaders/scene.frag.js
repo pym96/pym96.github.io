@@ -135,7 +135,7 @@ void main(){
     if (uPulse.y > 0.0) {
       rip = exp(-pow((rq - uPulse.x) / uPulse.z, 2.0));
       vec2 dir = qc / max(rq, 1e-4);
-      pc += vec2(dir.x, -dir.y) * uPulse.y * rip;
+      pc += (vec2(dir.x, -dir.y) + uPulse.w * vec2(dir.y, dir.x)) * uPulse.y * rip;
       rip *= clamp(uPulse.y / 3.0, 0.0, 1.0);
     }
     ivec2 ip = ivec2(floor(pc));

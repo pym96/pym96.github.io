@@ -77,6 +77,11 @@ html[data-theme=dark] { color-scheme: dark; background-color: #0d0e10; }
   ::view-transition-old(eclipse-switch) { display: none; }
   ::view-transition-new(eclipse-switch) { animation: none; mix-blend-mode: normal; }
   ::view-transition-new(root) { animation: eclipse-reveal .58s .19s cubic-bezier(.43,0,.21,1) both; }
+  html[data-eclipse-burst]::view-transition-new(root) {
+    animation-duration: .66s;
+    animation-delay: .16s;
+    animation-timing-function: cubic-bezier(.36,0,.12,1);
+  }
   @keyframes eclipse-reveal {
     from { clip-path: circle(0 at var(--eclipse-origin)); }
     100% { clip-path: circle(var(--eclipse-radius) at var(--eclipse-origin)); }

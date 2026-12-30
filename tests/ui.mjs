@@ -20,9 +20,10 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
  await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');await page.waitForTimeout(400);
  await checkLayout(page,`${width} home`);
  const theme=page.getByRole('switch');
- assert.equal(await theme.getAttribute('aria-checked'),'false');
+ assert.equal(await theme.getAttribute('aria-checked'),'true');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('portfolio.theme')),null);
  await theme.press('Space');
- assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+ assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  assert.equal(await page.evaluate(()=>document.getAnimations().some(a=>a.animationName==='eclipse-reveal')),false);
  const chinese=page.getByRole('button',{name:'中文',exact:true});
  const english=page.getByRole('button',{name:'English',exact:true});
@@ -119,9 +120,9 @@ for(const [width,height] of (process.env.INTERACTIONS_ONLY ? [] : [[1440,1000],[
   await page.locator('.post-row').first().click();
   await page.waitForURL('**/blog/*/');
   await page.reload();
-  assert.equal(await theme.getAttribute('aria-checked'),'true');
+  assert.equal(await theme.getAttribute('aria-checked'),'false');
   await theme.click();
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await theme.click();
   assert.equal(await page.locator('article:visible h1').innerText(),chineseTitle);
   assert.equal(await page.locator('article:visible').getAttribute('lang'),'zh-CN');
@@ -145,10 +146,15 @@ await page.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');
 await page.waitForFunction(()=>!document.querySelector('.move-toggle').disabled);
 assert.equal(await page.locator('.scene iframe').evaluate(f=>getComputedStyle(f).opacity),'1');
 const frame=page.frame({url:/experiments\/horizon/});
+assert.equal(await frame.evaluate(()=>document.documentElement.dataset.theme),'eclipse');
+const initialMass=await frame.evaluate(()=>window.__demo.state.rs);
 await page.getByRole('switch').click();
-await frame.waitForFunction(()=>document.documentElement.dataset.theme==='eclipse');
+await frame.waitForFunction(()=>document.documentElement.dataset.theme==='paper');
 await page.waitForFunction(()=>document.getAnimations().some(a=>a.animationName==='eclipse-reveal'));
+assert.ok(await page.locator('html').evaluate(e=>e.hasAttribute('data-eclipse-burst')));
+await frame.waitForFunction(rs=>window.__demo.state.rs>rs*1.1,initialMass,{timeout:2000});
 await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.animationName==='eclipse-reveal').map(a=>a.finished)));
+await frame.waitForFunction(rs=>window.__demo.state.rs===rs,initialMass,{timeout:2000});
 await page.getByRole('button',{name:'Pause animation',exact:true}).filter({visible:true}).click();
 assert.equal(await frame.evaluate(()=>window.__demo.state.intro>=0),true);
 let rs=await frame.evaluate(()=>window.__demo.state.rs);
@@ -159,8 +165,20 @@ await page.getByRole('button',{name:'Move black hole',exact:true}).click();
 const before=await frame.evaluate(()=>window.__demo.state.hole);
 await page.mouse.move(720,500);await page.mouse.down();await page.mouse.move(790,530,{steps:5});await page.mouse.up();
 const after=await frame.evaluate(()=>window.__demo.state.hole);assert.notDeepEqual(after,before,'drag moves scene');
+// Dragging preserves the offset between the pointer and the orbiting centre.
+const centre=await frame.evaluate(async()=>{
+ const {G,H}=await import('./src/state.js');
+ return [innerWidth*(.5+H.x*G.unit/G.W),innerHeight*(.5-H.y*G.unit/G.H)];
+});
+await page.waitForFunction(([x,y])=>{
+ const style=document.querySelector('.universe').style;
+ return Math.abs(parseFloat(style.getPropertyValue('--hole-x'))*innerWidth/100-x)<1 &&
+        Math.abs(parseFloat(style.getPropertyValue('--hole-y'))*innerHeight/100-y)<1;
+},centre,{timeout:2000});
 await page.getByRole('switch').click();
-await frame.waitForFunction(()=>document.documentElement.dataset.theme==='paper');
+await frame.waitForFunction(()=>document.documentElement.dataset.theme==='eclipse');
+const origin=await page.locator('html').evaluate(e=>e.style.getPropertyValue('--eclipse-origin').split(' ').map(parseFloat));
+assert.ok(origin.every((value,i)=>Math.abs(value-centre[i])<1),'reveal follows the dragged black hole');
 assert.deepEqual(await frame.evaluate(()=>window.__demo.state.hole),after,'theme preserves paused manual position');
 await page.waitForTimeout(850);
 await page.getByRole('button',{name:'Move black hole',exact:true}).click();
@@ -209,7 +227,7 @@ await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.get
 await fallback.goto(process.env.BASE_URL || 'http://127.0.0.1:4175');
 await fallback.getByRole('switch').click();
 assert.equal(await fallback.locator('.scene iframe').evaluate(f=>getComputedStyle(f).opacity),'0');
-assert.equal(await fallback.locator('html').getAttribute('data-theme'),'dark');
+assert.equal(await fallback.locator('html').getAttribute('data-theme'),'light');
 await fallback.getByRole('button',{name:/about me/i,exact:true}).click();assert.equal(await fallback.locator('dialog').evaluate(e=>e.open),true);await fallback.keyboard.press('Escape');await fallback.locator('.category-2').click();await fallback.getByRole('button',{name:'Projects',exact:true}).click();assert.equal(await fallback.locator('.work-entry').count(),11);await checkLayout(fallback,'WebGL fallback');
 await fallback.close();console.log('PASS no WebGL2 fallback');
 assert.deepEqual(failures,[]);
